@@ -1,0 +1,204 @@
+POST Data: Array
+(
+    [action] => load_data
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Loading rating data
+Table columns: id, user_name, user_rating, user_review, rate_date, products_id, user_email, 
+Total records in table: 0
+Select Query: SELECT `id`, `user_name`, `user_rating`, `user_review`, `rate_date`, `user_email` FROM `review_table` ORDER BY `id` DESC
+Found 0 reviews
+Output: {"average_rating":"0.0","total_review":0,"five_star_review":0,"four_star_review":0,"three_star_review":0,"two_star_review":0,"one_star_review":0,"review_data":[]}
+POST Data: Array
+(
+    [rating_data] => 5
+    [user_name] => Sanura
+    [user_review] => degsdfgsd
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Inside rating_data condition
+Email: kethmirasanura@gmail.com
+Name: Sanura
+Rating: 5
+Review: degsdfgsd
+DateTime: 2026-01-07 14:35:50
+Query: INSERT INTO `review_table` 
+        (`user_name`, `user_rating`, `user_review`, `rate_date`, `user_email`) 
+        VALUES 
+        ('Sanura', '5', 'degsdfgsd', '2026-01-07 14:35:50', 'kethmirasanura@gmail.com')
+Last inserted record: 
+Insert successful
+POST Data: Array
+(
+    [action] => load_data
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Loading rating data
+Table columns: id, user_name, user_rating, user_review, rate_date, products_id, user_email, 
+Total records in table: 0
+Select Query: SELECT `id`, `user_name`, `user_rating`, `user_review`, `rate_date`, `user_email` FROM `review_table` ORDER BY `id` DESC
+Found 0 reviews
+Output: {"average_rating":"0.0","total_review":0,"five_star_review":0,"four_star_review":0,"three_star_review":0,"two_star_review":0,"one_star_review":0,"review_data":[]}
+POST Data: Array
+(
+    [action] => load_data
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Loading rating data
+Table columns: id, user_name, user_rating, user_review, rate_date, products_id, user_email, 
+Total records in table: 0
+Select Query: SELECT `id`, `user_name`, `user_rating`, `user_review`, `rate_date`, `user_email` FROM `review_table` ORDER BY `id` DESC
+Found 0 reviews
+Output: {"average_rating":"0.0","total_review":0,"five_star_review":0,"four_star_review":0,"three_star_review":0,"two_star_review":0,"one_star_review":0,"review_data":[]}
+POST Data: Array
+(
+    [rating_data] => 5
+    [user_name] => Sanura
+    [user_review] => asdsada
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Inside rating_data condition
+Email: kethmirasanura@gmail.com
+Name: Sanura
+Rating: 5
+Review: asdsada
+DateTime: 2026-01-07 14:42:49
+Query: INSERT INTO `review_table` 
+        (`user_name`, `user_rating`, `user_review`, `rate_date`, `user_email`) 
+        VALUES 
+        ('Sanura', '5', 'asdsada', '2026-01-07 14:42:49', 'kethmirasanura@gmail.com')
+Last inserted record: Array
+(
+    [id] => 1
+    [user_name] => Sanura
+    [user_rating] => 5
+    [user_review] => asdsada
+    [rate_date] => 2026-01-07 14:42:49
+    [products_id] => 
+    [user_email] => kethmirasanura@gmail.com
+)
+
+Insert successful
+POST Data: Array
+(
+    [action] => load_data
+)
+
+SESSION Data: Array
+(
+    [u] => Array
+        (
+            [email] => kethmirasanura@gmail.com
+            [fname] => Sanura
+            [lname] => Gamage
+            [password] => 11223344
+            [mobile] => 0725530204
+            [join_date] => 2025-10-17 14:21:29
+            [verify_code] => SUNFOOD38959494
+            [status_status_id] => 1
+            [gender_gender_id] => 2
+        )
+
+)
+
+Loading rating data
+Table columns: id, user_name, user_rating, user_review, rate_date, products_id, user_email, 
+Total records in table: 1
+Select Query: SELECT `id`, `user_name`, `user_rating`, `user_review`, `rate_date`, `user_email` FROM `review_table` ORDER BY `id` DESC
+Found 1 reviews
+Review row: Array
+(
+    [id] => 1
+    [user_name] => Sanura
+    [user_rating] => 5
+    [user_review] => asdsada
+    [rate_date] => 2026-01-07 14:42:49
+    [user_email] => kethmirasanura@gmail.com
+)
+
+Output: {"average_rating":"5.0","total_review":1,"five_star_review":1,"four_star_review":0,"three_star_review":0,"two_star_review":0,"one_star_review":0,"review_data":[{"user_name":"Sanura","user_review":"asdsada","rating":"5","datetime":"2026-01-07 14:42:49"}]}

@@ -1,0 +1,977 @@
+
+
+
+
+
+function signup() {
+    var fname = document.getElementById("first_name");
+    var lname = document.getElementById("last_name");
+    var email = document.getElementById("register_email");
+    var pword = document.getElementById("register_password");
+    var gender = document.getElementById("gender");
+    var phone = document.getElementById("phone");
+    var typeUser = document.getElementById("typeUser");
+
+
+
+    var form = new FormData();
+    form.append("f", fname.value);
+    form.append("l", lname.value);
+    form.append("e", email.value);
+    form.append("p", pword.value);
+    form.append("g", gender.value);
+    form.append("m", phone.value);
+    form.append("ut", typeUser.value);
+
+    var request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "success") {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Registration Successful!',
+                    text: 'Welcome to Sun Foods!',
+                    confirmButtonColor: '#667eea',
+                    confirmButtonText: 'Let\'s Go!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Switch back to login form
+                        containerr.classList.remove('active');
+                        // Clear the registration form
+                        document.querySelector('.register .ffrm').reset();
+                    }
+                });
+            } else {
+                // ✅ Fixed: Error alert (was showing success icon)
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Registration Failed!',
+                    text: response,
+                    confirmButtonColor: '#667eea',
+                    confirmButtonText: 'Try Again'
+                });
+                // document.getElementById("msg").innerHTML = response;
+                // document.getElementById("msgdiv").className = "d-block";
+            }
+        }
+    }
+
+    request.open("POST", "signUpProcess.php", true);
+    request.send(form);
+}
+
+
+
+function signIn() {
+    var email = document.getElementById("lemail");
+    var password = document.getElementById("lpassword");
+    var rememberme = document.getElementById("rememberme");
+
+    var form = new FormData();
+    form.append("e", email.value);
+    form.append("p", password.value);
+    form.append("r", rememberme.checked);
+
+    var request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "success") {
+                const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 5000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                });
+                Toast.toast({
+                    toast: true,
+                    icon: "success",
+                    title: "Signed in successfully",
+                    timer: 5000
+                });
+                window.location = "home.php";
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Sign In Failed!',
+                    text: response,
+                    confirmButtonColor: '#667eea',
+                    confirmButtonText: 'Try Again'
+                });
+            }
+        }
+    }
+    request.open("POST", "signInprocess.php", true);
+    request.send(form);
+}
+
+
+function logOut() {
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "success") {
+                window.location.reload();
+            }
+        }
+    }
+    request.open("GET", "logOutProcess.php", true);
+    request.send();
+}
+
+//Home Page design
+var modalOpening;
+function forgotPassword() {
+    var email = document.getElementById("lemail");
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "Success") {
+                alert("Verification code has sent successfully. Please check your Email.");
+                var modal = document.getElementById("forgetPm");
+                modalOpening = new bootstrap.Modal(modal);
+                modalOpening.show();
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: response
+
+                });
+            }
+
+        }
+    }
+
+    request.open("GET", "forgotPassword.php?e=" + email.value, true);
+    request.send();
+}
+//page eka load wenna kalin run wenna epa kiyala kiyanawa 
+document.addEventListener('DOMContentLoaded', () => {
+
+    const CCBtn = document.getElementById("copyCouponBtn");
+    const code = " 5%SUNOFF";
+
+    CCBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(code)
+            .then(() => {
+                const originalTxt = CCBtn.innerHTML;
+                CCBtn.innerHTML = "COPIED !";
+                setTimeout(() => {
+                    CCBtn.innerHTML = originalTxt;
+                }, 1500);
+            })
+            .catch(err => {
+                Swal.fire({
+                    position: "top-end",
+                    title: "Error",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            });
+    });
+});
+
+
+function copyPhoneNumber(text, elementId) {
+    const element = document.getElementById(elementId);
+    const confirmId = 'copyConfirm' + elementId.replace('phoneNumber', '');
+    const confirmation = document.getElementById(confirmId);
+
+    navigator.clipboard.writeText(text).then(function () {
+
+        Swal.fire({
+            position: "top-end",
+            title: "success",
+            showConfirmButton: false,
+            timer: 1500
+        });
+
+        setTimeout(function () {
+            confirmation.classList.add("d-none");
+            element.classList.remove("text-success");
+        }, 2000);
+    }).catch(function (err) {
+        alert("Copied: " + text);
+    });
+}
+
+function startChat() {
+    alert("Chat feature coming soon!");
+
+}
+
+
+//Home Page Design
+
+// AddPRoduct.php 
+
+function changeProductImage() {
+    var image = document.getElementById("imageuploader");
+
+    image.onchange = function () {
+        var fileCount = image.files.length;
+
+        if (fileCount <= 3) {
+
+            for (var x = 0; x < fileCount; x++) {
+                var file = this.files[x];
+                var url = window.URL.createObjectURL(file);
+
+                document.getElementById("i" + x).src = url;
+            }
+        } else {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: file_count + " files. You are proceed to upload only 3 or less than 3 files."
+
+            });
+        }
+    }
+}
+
+
+
+function addProduct() {
+
+    var Ptitle = document.getElementById("productTitle");
+    var FoodCat = document.getElementById("foodCategory");
+    var foodFlavour = document.getElementById("foodFlavour");
+    var retailPrice = document.getElementById("retailPrice");
+    var wholesalePrice = document.getElementById("wholesalePrice");
+    var moq = document.getElementById("moq");
+    var cmbfee = document.getElementById("colomboFee");
+    var outcmbfee = document.getElementById("outcolomboFee");
+    var paymentMethod = document.getElementById("paymentMethod");
+    var Quantity = document.getElementById("Quantity");
+    var desc = document.getElementById("productDescription");
+    var imageuploader = document.getElementById("imageuploader");
+    var saleType = document.getElementById("saleType");
+    var min_qty = document.getElementById("min_qty");
+
+    var form = new FormData();
+    form.append("pt", Ptitle.value);
+    form.append("fc", FoodCat.value);
+    form.append("ff", foodFlavour.value);
+    form.append("rp", retailPrice.value);
+    form.append("wp", wholesalePrice.value);
+    form.append("moq", moq.value);
+    form.append("cmbfee", cmbfee.value);
+    form.append("outcmbfee", outcmbfee.value);
+    form.append("pm", paymentMethod.value);
+    form.append("st", saleType.value);
+    form.append("q", Quantity.value);
+    form.append("desc", desc.value);
+    form.append("mq", min_qty.value);
+    // form.append("iu", imageuploader.value);
+
+
+    var countF = imageuploader.files.length;
+
+    for (var x = 0; x < countF; x++) {
+        form.append("image" + x, imageuploader.files[x]);
+    }
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "success") {
+
+                Swal.fire({
+                    icon: "success",
+                    title: "DONE",
+                    text: "sucessfully added",
+
+                });
+
+            } else {
+
+
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed to Upload...",
+                    text: response,
+
+                });
+            }
+
+        }
+    }
+    request.open("POST", "addProductProcess.php", true);
+    request.send(form);
+
+}
+
+
+
+function changeProductStatus(id) {
+    var pro_id = id;
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "Activated") {
+                Swal.fire({
+                    icon: "success",
+                    title: "Product Activated!",
+                    text: "Product status changed successfully",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+
+            } else if (response == "Deactivated") {
+                Swal.fire({
+                    icon: "success",
+                    title: "Product Deactivated!",
+                    text: "Product status changed successfully",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+
+            } else {
+
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed!",
+                    text: response
+                });
+            }
+
+        }
+
+    }
+
+    request.open("GET", "changeProductStatusProcess.php?id=" + pro_id, true);
+    request.send();
+}
+
+
+function clearPreviews() {
+    var formDetails = document.getElementById("productForm");
+    if (formDetails) {
+
+        formDetails.reset();
+        Swal.fire({
+            title: "Form Reset Successfully",
+            icon: "success",
+            draggable: true
+        });
+
+
+    } else {
+
+    }
+
+}
+
+function AddNewCat() {
+    var catName = document.getElementById("catName");
+    var AdminCode = document.getElementById("AdminCode");
+
+    var form = new FormData();
+
+    form.append("cn", catName.value);
+    form.append("ac", AdminCode.value);
+
+    var request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "success") {
+                Swal.fire({
+                    title: "Category updated Sucessfully !",
+                    icon: "success",
+                });
+
+            } else {
+                Swal.fire({
+                    title: response,
+                    icon: "error",
+
+                });
+
+            }
+        }
+    }
+    request.open("POST", "addNewCat.php", true);
+    request.send(form);
+}
+
+function deleteProduct(id) {
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+            del_id = id;
+
+            var request = new XMLHttpRequest();
+            request.onreadystatechange = function () {
+                if (request.status == 200 && request.readyState == 4) {
+                    var response = request.responseText;
+                    if (response == "Deleted") {
+                        Swal.fire({
+                            title: "Product Deleted Sucessfully !",
+                            icon: "success",
+                        });
+                    } else {
+                        alert(response);
+                    }
+
+                }
+            }
+            request.open("GET", "deletePro.php?id=" + del_id, true);
+            request.send();
+        }
+    });
+}
+
+function updateProfile() {
+    var fname = document.getElementById("firstName");
+    var lname = document.getElementById("lastName");
+    var mobile = document.getElementById("mobile");
+    var line1 = document.getElementById("addressLine01");
+    var line2 = document.getElementById("addressLine02");
+    var province = document.getElementById("province");
+    var district = document.getElementById("district");
+    var city = document.getElementById("city");
+    var pcode = document.getElementById("postalCode");
+    var imageInput = document.getElementById("imageUpload");
+
+    var form = new FormData();
+
+    form.append("f", fname.value);
+    form.append("l", lname.value);
+    form.append("m", mobile.value);
+    form.append("l1", line1.value);
+    form.append("l2", line2.value);
+    form.append("p", province.value);
+    form.append("d", district.value);
+    form.append("c", city.value);
+    form.append("pc", pcode.value);
+    form.append("i", imageInput.files[0]);
+
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "Updated" || response == "Saved") {
+                window.location.reload();
+
+                Swal.fire({
+                    title: "Your profile has been successfully updated !",
+                    icon: "success",
+                    draggable: true
+                });
+            } else if (response == "You have not selected any image.") {
+                Swal.fire({
+                    title: "You have not selected any image.",
+                    icon: "error",
+
+                });
+                window.location.reload();
+            } else {
+                Swal.fire({
+                    title: response,
+                    icon: "error",
+
+                });
+            }
+
+        }
+    }
+
+    request.open("POST", "updateProfileProcess.php", true);
+    request.send(form);
+
+}
+
+
+function clearProf() {
+    var fname = document.getElementById("firstName");
+    var lname = document.getElementById("lastName");
+    var mobile = document.getElementById("mobile");
+    var line1 = document.getElementById("addressLine01");
+    var line2 = document.getElementById("addressLine02");
+    var province = document.getElementById("province");
+    var district = document.getElementById("district");
+    var city = document.getElementById("city");
+    var pcode = document.getElementById("postalCode");
+    var imageInput = document.getElementById("imageUpload");
+
+    fname.value = '';
+    lname.value = '';
+    mobile.value = '';
+    line1.value = '';
+    line2.value = '';
+    province.value = '';
+    district.value = '';
+    city.value = '';
+    pcode.value = '';
+    imageInput.value = '';
+
+
+    Swal.fire({
+        title: "We clear your infomation for you !",
+        icon: "success",
+        draggable: true
+    });
+
+}
+
+
+//CallBack Process
+function callBack() {
+    var callName = document.getElementById("callName");
+    var callNo = document.getElementById("callNo");
+
+    var form = new FormData();
+    form.append("cn", callName.value);
+    form.append("cno", callNo.value);
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "success") {
+                Swal.fire({
+                    title: "We will be contact you soon as possible !",
+                    icon: "success",
+                    draggable: true
+                });
+            } else {
+                Swal.fire({
+                    title: response,
+                    icon: "error",
+                    draggable: true
+                });
+            }
+        }
+    }
+    request.open("POST", "callBackProcess.php", true);
+    request.send(form);
+}
+
+// AddPRoduct.php
+
+
+//Contact Us Part Email Sneding
+
+
+
+
+function contactus() {
+    var sname = document.getElementById("sname").value;
+    var email1 = document.getElementById("email").value;
+    var subject1 = document.getElementById("subject").value;
+    var msg1 = document.getElementById("message").value;
+
+    var f = new FormData();
+    f.append("sn", sname);
+    f.append("e", email1);
+    f.append("sub", subject1);
+    f.append("m1", msg1);
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+
+        if (request.readyState == 4 && request.status == 200) {
+
+            var response = request.responseText;
+            alert(response);
+        }
+    };
+    request.open("POST", "contactemailProcess.php", true);
+    request.send(f);
+
+}
+
+
+function check_value(qty) {
+    var input = document.getElementById("qty_input");
+
+    if (input.value <= 0) {
+        Swal.fire({
+            title: "Products Adding Faliure",
+            text: "Quantity must be 01 or more ",
+            icon: "error"
+        });
+        input.value = 1;
+
+    } else if (input.value > qty) {
+        Swal.fire({
+            title: "Products Adding Faliure",
+            text: "Insufficient QUantity",
+            icon: "error"
+        });
+    }
+
+
+}
+
+function CartAdd(id) {
+    var request = new XMLHttpRequest();
+
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "Upadated") {
+                window.location.reload();
+            } else {
+                alert(response);
+            }
+        }
+    }
+
+    request.open("GET", "addNewCartProcess.php?id=" + id, true);
+    request.send();
+}
+
+
+function qty_inc(qty) {
+    var input = document.getElementById("qty_input");
+
+    if (input.value < qty) {
+        var newValue = parseInt(input.value) + 1;
+        input.value = newValue;
+    } else {
+        Swal.fire({
+            title: "Products Adding Faliure",
+            text: "Maximum quantity has archieved",
+            icon: "error"
+        });
+        input.value = qty;
+    }
+}
+
+
+function qty_dec() {
+    var input = document.getElementById("qty_input");
+
+    if (input.value > 1) {
+        var newValue = parseInt(input.value) - 1;
+        input.value = newValue;
+    } else {
+        Swal.fire({
+            title: "Products Adding Faliure",
+            text: "Minimum quantity has archieved",
+            icon: "error"
+        });
+        input.value = 1;
+    }
+}
+
+function CartAdding(id) {
+    var request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+            alert(response);
+
+        }
+    }
+    request.open("GET", "CartAddingProcess.php?id=" + id, true);
+    request.send();
+}
+
+function Wishlist(id) {
+
+    var request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "success") {
+                Swal.fire({
+                    title: "Product added successfully",
+                    icon: "success",
+                    draggable: true
+                });
+            } else {
+                Swal.fire({
+                    title: "Products Adding Faliure",
+                    text: response,
+                    icon: "error"
+                });
+            }
+        }
+    }
+    request.open("GET", "WishlistAddingProcess.php?id=" + id, true);
+    request.send();
+}
+
+function ClearList() {
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "all done") {
+                alert("All products are removed from cart");
+                window.location.reload();
+            } else {
+                alert(response);
+            }
+        }
+    }
+    request.open("GET", "Clearlist.php", true);
+    request.send();
+}
+
+
+function removeFromCart(id) {
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "Removed") {
+                alert("Product Removed From cart");
+                window.location.reload();
+            } else {
+                alert(response);
+            }
+        }
+    }
+
+    request.open("GET", "removeFromCart.php?id=" + id, true);
+    request.send();
+}
+
+
+
+
+function directUpdate(id) {
+    var cartQty = document.getElementById("qty_no").value;
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "Updated") {
+                window.location.reload();
+            } else if (response == "Invalid Quantity") {
+                Swal.fire({
+                    icon: "error",
+                    title: "Product Activated!",
+                    text: response,
+                    timer: 2000,
+
+                });
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Product Activated!",
+                    text: response,
+                    timer: 2000,
+
+                });
+            }
+        }
+    }
+    request.open("GET", "cartqtychange.php?qty=" + cartQty + "&id=" + id, true);
+    request.send();
+}
+
+
+
+function clearCart() {
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+            if (response == "All Done") {
+                window.location.reload();
+            } else {
+                alert(response);
+            }
+        }
+    }
+    request.open("GET", "deleteAllCartProcess.php", true);
+    request.send();
+}
+
+
+
+//Basic Search  
+
+function basicSearch(x) {
+    var sTxt = document.getElementById("basicSearch");
+    var sCat = document.getElementById("basic_search_cat");
+
+
+    var form = new FormData();
+    form.append("s", sTxt.value);
+    form.append("c", sCat.value);
+    form.append("page", x);
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function (){
+        if(request.status == 200 & request.readyState == 4){
+            var response = request.responseText;
+            document.getElementById
+        }
+    }
+
+
+}
+
+
+
+
+
+
+
+// document.addEventListener('DOMContentLoaded', function () {
+
+//     // Optional: Add a delay (e.g., 500ms) to let the user see the page first
+//     setTimeout(() => {
+
+//         // Use the SweetAlert2 fire() method to display the custom promotion box
+//         Swal.fire({
+//             title: '🔥 20% OFF Launch Promo! 🔥',
+//             html: `
+//                 <p>Enjoy **20% OFF** your first order of Chinese Rolls this week only!</p>
+//                 <h3 style="color: #dc3545; font-weight: bold; margin-top: 10px;">
+//                     Use Code: FROZEN20
+//                 </h3>
+//             `,
+//             icon: 'success', // Displays a checkmark icon, use 'warning' or 'info' if you prefer
+//             showCancelButton: true,
+//             confirmButtonText: 'Shop Now',
+//             cancelButtonText: 'No thanks, later',
+//             customClass: {
+//                 // Style the confirmation button to look like a primary CTA
+//                 confirmButton: 'btn btn-success',
+//                 cancelButton: 'btn btn-outline-secondary'
+//             },
+//             buttonsStyling: false, // Must be false to use your custom Bootstrap classes above
+//             allowOutsideClick: true // Allows closing by clicking outside the box
+//         }).then((result) => {
+//             // This 'then' block handles the user's action (click)
+//             if (result.isConfirmed) {
+//                 // User clicked the "Shop Now" button
+//                 window.location.href = '/products.php'; // Redirect to your products page
+//             }
+//         });
+
+//     }, 500); // Popup appears after 0.5 seconds
+// });
+
+
+
+// window.addEventListener('load', function () {
+//     Swal.fire({
+//         title: '🎉 Special Offer!',
+//         html: `
+//                 <h4>Sun Foods Premium Quality</h4>
+//                 <p>Restaurant-quality frozen foods at your doorstep</p>
+//                 <div style="background-color: #fff3cd; padding: 12px; border-radius: 8px; margin-top: 15px;">
+//                     <strong>🎁 15% OFF on orders above Rs. 2000</strong><br>
+//                     <span style="font-size: 20px; color: #e74c3c;">Code: SAVE15</span>
+//                 </div>
+//             `,
+//         icon: 'success',
+//         confirmButtonText: 'Shop Now',
+//         confirmButtonColor: '#007bff',
+//         showCancelButton: true,
+//         cancelButtonText: 'Close',
+//         timer: 8000, // Auto close after 8 seconds
+//         timerProgressBar: true
+//     }).then((result) => {
+//         if (result.isConfirmed) {
+//             window.location.href = 'shop.php';
+//         }
+//     });
+// });
+
+
+
+
+
+//Admin Panel eka
+
+function adminTrig() {
+    var nic = document.getElementById("nic");
+    var fname = document.getElementById("fname");
+    var code = document.getElementById("code");
+
+
+    var form = new FormData();
+    form.append("nic", nic.value);
+    form.append("fname", fname.value);
+    form.append("code", code.value);
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "success") {
+                alert("Okay");
+                window.location = "adminHome.php";
+            } else {
+                alert("asadasda");
+            }
+        }
+    }
+
+    request.open("POST", "adminloginProcess.php", true);
+    request.send(form);
+}
+
+
+function adminLogout() {
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText;
+
+            if (response == "success") {
+                window.location.reload();
+
+            }
+        }
+    }
+    request.open("POST", "adminLogoutProcess.php", true);
+    request.send(form);
+}

@@ -1,0 +1,588 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.bggg {
+
+    background: linear-gradient(135deg,
+            #001f3f 0%,
+            #0056b3 25%,
+            #4da6ff 50%,
+            #66b3ff 75%,
+            #b3d9ff 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Msg model  */
+.popUp {
+    background-color: #fcba03;
+    width: 450px;
+    padding: 0px 40px;
+    padding-bottom: 15px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    color: black;
+    display: none;
+
+
+
+}
+
+.popUp button {
+    display: block;
+    margin: 0 0 20px auto;
+    background-color: transparent;
+    font-size: 30px;
+    color: #c5c5c5;
+    border: none;
+    cursor: pointer;
+
+
+}
+
+.popUp p {
+    font-size: 14px;
+    text-align: justify;
+    margin: 20px 0;
+}
+
+.skl {
+    display: block;
+    width: 150px;
+    height: 40px;
+    position: relative;
+    margin: auto;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffff;
+    text-decoration: none;
+    padding: 5px 0;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    border: none;
+    cursor: pointer;
+}
+
+.skl:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    text-decoration: none;
+    color: white;
+}
+
+.skl i {
+    font-size: 1.1rem;
+}
+
+.closebbtn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+
+.modal-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+}
+
+
+
+
+/* Msg Model  */
+
+
+
+
+
+.containerr {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    min-height: 650px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, .25);
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+.form-boxx {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 50px 40px;
+    transition: 1.2s ease-in-out;
+    background: #fff;
+    overflow-y: auto;
+}
+
+.form-boxx.login {
+    left: 0;
+    z-index: 100;
+}
+
+.containerr.active .form-boxx.login {
+    left: -50%;
+    opacity: 0;
+    transition: 1.2s ease-in-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.form-boxx.register {
+    right: -50%;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: #fff;
+}
+
+.containerr.active .form-boxx.register {
+    right: 0;
+    opacity: 1;
+    z-index: 100;
+    transition: 1.2s ease-in-out;
+    pointer-events: all;
+}
+
+.ffrm {
+    width: 100%;
+}
+
+.h22 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #333;
+    font-weight: 700;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+}
+
+.input-group-text {
+    background: transparent;
+    border: 2px solid #e0e0e0;
+    border-left: none;
+    color: #888;
+}
+
+.input-group .form-control,
+.input-group .form-select {
+    border-right: none;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: #667eea;
+}
+
+.forget-link {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.forget-link a {
+    color: #667eea;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forget-link a:hover {
+    text-decoration: underline;
+}
+
+.form-check {
+    margin-bottom: 20px;
+}
+
+.form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #555;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-user {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-bottom: 10px;
+}
+
+.btn-admin {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.tog-boxx {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.tog-boxx::before {
+    content: '';
+    position: absolute;
+    width: 300%;
+    height: 100%;
+    /* background: linear-gradient(135deg, #637ce7 0%, #764ba2 100%); */
+    left: -200%;
+    border-radius: 45%;
+    transition: 1.8s ease-in-out;
+    z-index: 5;
+    background: linear-gradient(135deg,
+            #001f3f 0%,
+            #0056b3 25%,
+            #4da6ff 50%,
+            #66b3ff 75%,
+            #b3d9ff 100%);
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.containerr.active .tog-boxx::before {
+    left: -50%;
+}
+
+.tog-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: #fff;
+    z-index: 10;
+    transition: 1.2s ease-in-out;
+    pointer-events: all;
+    text-align: center;
+}
+
+.tog-panel.tog-left {
+    right: 0;
+}
+
+.containerr.active .tog-panel.tog-left {
+    right: 100%;
+}
+
+.tog-panel.tog-right {
+    left: 100%;
+}
+
+.containerr.active .tog-panel.tog-right {
+    left: 0;
+}
+
+.tg-1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.pp {
+    margin-bottom: 25px;
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.bttn {
+    padding: 12px 40px;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bttn:hover {
+    background: #fff;
+    color: #667eea;
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .containerr {
+        min-height: 700px;
+        display: block;
+        margin: 10px;
+    }
+
+    .form-boxx {
+        width: 100%;
+        padding: 30px 25px;
+        position: absolute;
+        bottom: 0;
+        height: 70%;
+        left: 0 !important;
+        right: 0 !important;
+        transition: 1.2s ease-in-out;
+        overflow-y: auto;
+        align-items: flex-start;
+    }
+
+    .form-boxx.login {
+        bottom: 0;
+        z-index: 100;
+    }
+
+    .containerr.active .form-boxx.login {
+        bottom: -100%;
+        opacity: 0;
+        z-index: 0;
+    }
+
+    .form-boxx.register {
+        bottom: -100%;
+        opacity: 0;
+        z-index: 0;
+    }
+
+    .containerr.active .form-boxx.register {
+        bottom: 0;
+        opacity: 1;
+        z-index: 100;
+    }
+
+    .tog-boxx {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+    }
+
+    .tog-boxx::before {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 150%;
+        height: 300%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        left: -25%;
+        top: -200%;
+        border-radius: 40%;
+        transition: 1.8s ease-in-out;
+        z-index: 50;
+    }
+
+    .containerr.active .tog-boxx::before {
+        top: -30%;
+    }
+
+    .tog-panel {
+        width: 100%;
+        height: 30%;
+        padding: 30px;
+        position: absolute;
+        left: 0 !important;
+        right: 0 !important;
+        transition: 1.2s ease-in-out;
+    }
+
+    .tog-panel.tog-left {
+        top: 0;
+        z-index: 60;
+    }
+
+    .containerr.active .tog-panel.tog-left {
+        top: -100%;
+        opacity: 0;
+    }
+
+    .tog-panel.tog-right {
+        top: -100%;
+        opacity: 0;
+        z-index: 60;
+    }
+
+    .containerr.active .tog-panel.tog-right {
+        top: 0;
+        opacity: 1;
+    }
+
+    .h22 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .tg-1 {
+        font-size: 26px;
+    }
+
+    .pp {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .h22 {
+        font-size: 24px;
+    }
+
+    .form-boxx {
+        padding: 25px 20px;
+    }
+
+    .tg-1 {
+        font-size: 24px;
+    }
+
+    .pp {
+        font-size: 13px;
+    }
+}
+
+
+
+
+/* Service Cards in homes page  */
+/* 1. Define the base appearance and transition for smoothness */
+
+
+/* Service card in hokme page  */
