@@ -26,6 +26,7 @@ if (isset($_GET["id"]) && isset($_SESSION["u"])) {
                 if ($new_qty <= $product_data["qty"]) {
                     Database::iud("UPDATE `cart` SET `qty`='" . $new_qty . "' WHERE `id`='" . $cart_data["id"] . "'");
                     echo "Product quantity updated in cart";
+                    
                 } else {
                     echo "Cannot add more. Only " . $product_data["qty"] . " items available in stock";
                 }

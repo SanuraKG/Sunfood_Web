@@ -10,7 +10,7 @@ function signup() {
     var pword = document.getElementById("register_password");
     var gender = document.getElementById("gender");
     var phone = document.getElementById("phone");
-    var typeUser = document.getElementById("typeUser");
+    // var typeUser = document.getElementById("typeUser");
 
 
 
@@ -21,12 +21,12 @@ function signup() {
     form.append("p", pword.value);
     form.append("g", gender.value);
     form.append("m", phone.value);
-    form.append("ut", typeUser.value);
+    // form.append("ut", typeUser.value);
 
     var request = new XMLHttpRequest();
     request.onreadystatechange = function () {
         if (request.status == 200 && request.readyState == 4) {
-            var response = request.responseText;
+            var response = request.responseText.trim();
             if (response == "success") {
                 Swal.fire({
                     icon: 'success',
@@ -35,15 +35,12 @@ function signup() {
                     confirmButtonColor: '#667eea',
                     confirmButtonText: 'Let\'s Go!'
                 }).then((result) => {
-                    if (result.isConfirmed) {
-                        // Switch back to login form
-                        containerr.classList.remove('active');
-                        // Clear the registration form
-                        document.querySelector('.register .ffrm').reset();
-                    }
+
+                    window.location.href = "home.php"; 
                 });
+
             } else {
-                // ✅ Fixed: Error alert (was showing success icon)
+
                 Swal.fire({
                     icon: 'error',
                     title: 'Registration Failed!',
@@ -51,8 +48,7 @@ function signup() {
                     confirmButtonColor: '#667eea',
                     confirmButtonText: 'Try Again'
                 });
-                // document.getElementById("msg").innerHTML = response;
-                // document.getElementById("msgdiv").className = "d-block";
+
             }
         }
     }
@@ -75,27 +71,29 @@ function signIn() {
 
     var request = new XMLHttpRequest();
     request.onreadystatechange = function () {
-        if (request.status == 200 && request.readyState == 4) {
-            var response = request.responseText;
+        if (request.readyState == 4 && request.status == 200) {
+
+            var response = request.responseText.trim();
             if (response == "success") {
                 const Toast = Swal.mixin({
                     toast: true,
                     position: "top-end",
                     showConfirmButton: false,
-                    timer: 5000,
+                    timer: 2000,
                     timerProgressBar: true,
                     didOpen: (toast) => {
                         toast.onmouseenter = Swal.stopTimer;
                         toast.onmouseleave = Swal.resumeTimer;
                     }
                 });
-                Toast.toast({
+                Toast.fire({
                     toast: true,
                     icon: "success",
                     title: "Signed in successfully",
-                    timer: 5000
+                    timer: 2000
+                }).then(() => {
+                    window.location = "home.php";
                 });
-                window.location = "home.php";
             } else {
                 Swal.fire({
                     icon: 'error',
@@ -708,6 +706,8 @@ function CartAdding(id) {
     request.send();
 }
 
+// Wishlist
+
 function Wishlist(id) {
 
     var request = new XMLHttpRequest();
@@ -776,7 +776,7 @@ function removeFromCart(id) {
 
 
 function directUpdate(id) {
-    var cartQty = document.getElementById("qty_no").value;
+    var cartQty = document.getElementById("qty_no_" + id).value;
 
     var request = new XMLHttpRequest();
 
@@ -787,7 +787,7 @@ function directUpdate(id) {
                 window.location.reload();
             } else if (response == "Invalid Quantity") {
                 Swal.fire({
-                    icon: "error",
+                    icon: "success",
                     title: "Product Activated!",
                     text: response,
                     timer: 2000,
@@ -796,7 +796,7 @@ function directUpdate(id) {
             } else {
                 Swal.fire({
                     icon: "error",
-                    title: "Product Activated!",
+                    title: "Product Activation Error",
                     text: response,
                     timer: 2000,
 
@@ -843,12 +843,15 @@ function basicSearch(x) {
 
     var request = new XMLHttpRequest();
 
-    request.onreadystatechange = function (){
-        if(request.status == 200 & request.readyState == 4){
+    request.onreadystatechange = function () {
+        if (request.status == 200 & request.readyState == 4) {
             var response = request.responseText;
-            document.getElementById
+            document.getElementById("bSearch").innerHTML = response;
         }
     }
+
+    request.open("POST", "basicSearchProcess.php", true);
+    request.send(form);
 
 
 }

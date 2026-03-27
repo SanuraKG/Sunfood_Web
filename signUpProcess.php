@@ -1,5 +1,11 @@
 <?php
+ob_start();                    // ✅ Capture everything from the start
+error_reporting(0);
+ini_set('display_errors', 0);
+
+
 include "connection.php";
+ob_clean(); 
 
 $fname = $_POST["f"];
 $lname = $_POST["l"];
@@ -28,13 +34,13 @@ if (empty($fname)) {
     echo ("Please Enter Your Password.");
 } else if (strlen($password) < 5 || strlen($password) > 20) {
     echo ("Password Must Contain 5 to 20 Characters.");
-}else if($gender == "0"){
-    echo("Please Select your Sexuality");
+} else if ($gender == "0") {
+    echo ("Please Select your Sexuality");
 } else if (empty($mobile)) {
     echo ("Please Enter Your Mobile Number.");
 } else if (strlen($mobile) != 10) {
     echo ("Mobile Number Must Contain 10 characters.");
-} else if (!preg_match("/07[0,1,2,4,5,6,7,8]{1}[0-9]{7}/", $mobile)) {
+} else if (!preg_match("/^07[012456789][0-9]{7}$/", $mobile)) {
     echo ("Invalid Mobile Number.");
 } else {
 
@@ -51,9 +57,11 @@ if (empty($fname)) {
         $date = $d->format("Y-m-d H:i:s");
 
         Database::iud("INSERT INTO `user`
-        (`fname`,`lname`,`email`,`password`,`mobile`,`join_date`,`gender_gender_id`,`status_status_id`,) VALUES 
-        ('" . $fname . "','" . $lname . "','" . $email . "','" . $password . "','" . $mobile . "','" . $date . "','" . $gender . "','1',)");
+            (`fname`, `lname`, `email`, `password`, `mobile`, `join_date`, `gender_gender_id`, `status_status_id`)
+            VALUES
+            ('" . $fname . "', '" . $lname . "', '" . $email . "', '" . $password . "', '" . $mobile . "', '" . $date . "', '" . $gender . "', '1')");
 
         echo ("success");
+              ob_clean(); 
     }
 }

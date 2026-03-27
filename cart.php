@@ -146,6 +146,7 @@ include "connection.php";
                                 </thead>
                                 <tbody>
                                     <?php
+                                    $shipping = 0;
                                     // Get user's district for delivery fee calculation
                                     $address_rs = Database::search("SELECT district.district_id AS did FROM `user_address` 
                                         INNER JOIN `city` ON user_address.city_city_id=city.city_id 
@@ -171,14 +172,14 @@ include "connection.php";
                                         if ($product_rs->num_rows > 0) {
                                             $product_data = $product_rs->fetch_assoc();
 
-                                        
+
                                             if ($district_id == 1) {
                                                 $delivery_fee = $product_data["delivery_fee_cmb"];
                                             } else {
                                                 $delivery_fee = $product_data["delivery_fee_out_cmb"];
                                             }
 
-                                           
+
                                             $item_total = ($product_data["retail_price"] * $cart_data["qty"]) + $delivery_fee;
                                             $subtotal += ($product_data["retail_price"] * $cart_data["qty"]);
                                             $shipping += $delivery_fee;
@@ -200,19 +201,17 @@ include "connection.php";
                                                 <td>
                                                     <div class="d-flex align-items-center gap-2">
 
-                                                        <input type="number" class="form-control-sm text-center fw-bold" style="width: 70px;" id="qty_no"
+                                                        <input type="number" class="form-control-sm text-center fw-bold" style="width: 70px;" id="qty_no_<?php echo $cart_data['id']; ?>"
                                                             value="<?php echo $cart_data['qty']; ?>"
                                                             min="1"
                                                             max="<?php echo $product_data['qty']; ?>" onchange="directUpdate(<?php echo $cart_data['id']; ?>,  <?php echo $product_data['qty']; ?>)">
-               
-                                                          
                                                     </div>
-
-
                                                     <small class=" text-muted d-block mt-1">
                                                         <?php echo $product_data["qty"]; ?> available
-                                                        </small>
+                                                    </small>
                                                 </td>
+                                             
+
                                                 <td>
                                                     <span class="text-muted">Rs. <?php echo number_format($delivery_fee, 2); ?></span>
                                                 </td>

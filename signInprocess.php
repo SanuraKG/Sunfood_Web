@@ -1,6 +1,11 @@
 <?php
+ob_start();
+
+error_reporting(0);
+
 session_start();
 include "connection.php";
+ob_clean();
 
 $email = $_POST["e"];
 $password = $_POST["p"];
@@ -16,7 +21,8 @@ if (empty($email)) {
 
 
     if ($nn == 1) {
-        echo ("success");
+
+
         $d = $rs->fetch_assoc();
         $_SESSION["u"] = $d;
 
@@ -27,7 +33,11 @@ if (empty($email)) {
             setcookie("email", "", -1);
             setcookie("password", "", -1);
         }
+
+        ob_clean();
+        echo "success";
     } else {
+        ob_clean();
         echo ("Invalid Username or Password");
     }
 }

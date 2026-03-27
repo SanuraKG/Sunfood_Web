@@ -5,7 +5,8 @@ if (isset($_GET["qty"]) && isset($_GET["id"])) {
     $qty = $_GET["qty"];
     $carti = $_GET["id"];
 
-    $cart_rs = Database::search("SELECT `cart`.`products_id`,`products`.`qty` AS `stock_qty` FROM `cart` INNER JOIN `products` ON `cart`.`products_id`=`products`.`id` WHERE `cart`.`id`='" . $carti . "'");
+    $cart_rs = Database::search("SELECT
+     `cart`.`products_id`,`products`.`qty` AS `stock_qty` FROM `cart` INNER JOIN `products` ON `cart`.`products_id`=`products`.`id` WHERE `cart`.`id`='" . $carti . "'");
 
 
     $cart_num = $cart_rs->num_rows;

@@ -2,6 +2,7 @@
 session_start();
 include "connection.php";
 
+
 if (isset($_SESSION["u"])) {
     $userMail = $_SESSION["u"]["email"];
 
@@ -12,8 +13,11 @@ if (isset($_SESSION["u"])) {
         echo ("No Products Found");
     } else {
         Database::iud("DELETE  FROM `cart` WHERE `user_email`='" . $userMail . "'");
+    
         echo ("All Done");
     }
-}else{
-    echo("Please Loginn First");
+} else {
+   ;
+    echo ("Please Login First");
 }
+
