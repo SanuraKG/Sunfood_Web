@@ -787,8 +787,8 @@ function directUpdate(id) {
                 window.location.reload();
             } else if (response == "Invalid Quantity") {
                 Swal.fire({
-                    icon: "success",
-                    title: "Product Activated!",
+                    icon: "error",
+                    title: "Invalid Quantity",
                     text: response,
                     timer: 2000,
 

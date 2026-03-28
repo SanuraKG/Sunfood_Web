@@ -182,7 +182,19 @@ include "connection.php";
 
                                             $item_total = ($product_data["retail_price"] * $cart_data["qty"]) + $delivery_fee;
                                             $subtotal += ($product_data["retail_price"] * $cart_data["qty"]);
-                                            $shipping += $delivery_fee;
+
+                                            $shipping = ($district_id == 1) ? 200 : 400;
+
+
+                                            if($district_id == 1){
+                                                $shipping = 
+                                            }
+
+                                            $item_total = $product_data["retail_price"] * $cart_data["qty"];
+                                            $subtotal += $item_total;
+                                                
+
+
                                             $total += $item_total;
                                     ?>
                                             <tr>
@@ -210,7 +222,7 @@ include "connection.php";
                                                         <?php echo $product_data["qty"]; ?> available
                                                     </small>
                                                 </td>
-                                             
+
 
                                                 <td>
                                                     <span class="text-muted">Rs. <?php echo number_format($delivery_fee, 2); ?></span>
