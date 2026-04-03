@@ -4,8 +4,8 @@ include "connection.php";
 if (isset($_GET["id"])) {
     $pId = $_GET["id"];
 
-    $product_rs = Database::search("SELECT products.id,products.retail_price,products.qty,products.description,products.title,products.delivery_fee_cmb,
-products.delivery_fee_out_cmb,products.sale_type_sale_id,products.category_cat_id,products.Payment_methods_pay_id,products.Product_flavour_spec
+    $product_rs = Database::search("SELECT products.id,products.retail_price,products.qty,products.description,products.title,
+products.sale_type_sale_id,products.category_cat_id,products.Payment_methods_pay_id,products.Product_flavour_spec
 ,products.status_status_id FROM `products` 
 INNER JOIN `sale_type` ON sale_type.sale_id = products.sale_type_sale_id 
 INNER JOIN `payment_methods` ON payment_methods.pay_id = products.Payment_methods_pay_id 
@@ -17,7 +17,7 @@ WHERE products.id = '" . $pId . "'");
         $product_data = $product_rs->fetch_assoc();
 
         // Rating wala statistics balanna
-        
+
         $average_rating = 0;
         $total_reviews = 0;
         $five_star_count = 0;
@@ -37,7 +37,7 @@ WHERE products.id = '" . $pId . "'");
             while ($rating_row = $rating_result->fetch_assoc()) {
                 $rating = $rating_row['user_rating'];
                 $total_rating_sum += $rating;
-                
+
                 switch ($rating) {
                     case 5:
                         $five_star_count++;
@@ -56,7 +56,7 @@ WHERE products.id = '" . $pId . "'");
                         break;
                 }
             }
-            
+
             // Calculate average rating
             $average_rating = $total_rating_sum / $total_reviews;
         }
@@ -316,10 +316,12 @@ WHERE products.id = '" . $pId . "'");
                             <button class="btn btn-primary btn-lg px-4">
                                 <i class="bi bi-lightning-fill me-2"></i>Buy Now
                             </button>
-                            <button class="btn btn-outline-primary btn-lg px-4"  onclick="CartAdding(<?php echo $product_data['id']; ?>);">
+                            <button class="btn btn-outline-primary btn-lg px-4" onclick="CartAdding(<?php echo $product_data['id']; ?>);">
                                 <i class="bi bi-cart-plus me-2"></i>Add to Cart
                             </button>
                         </div>
+
+
                     </div>
                 </div>
 
@@ -357,7 +359,7 @@ WHERE products.id = '" . $pId . "'");
                                 // Loop through reviews for THIS product
                                 while ($review_row = $review_result->fetch_assoc()) {
                                     $email = $review_row['user_email'];
-                                    
+
                                     // Fetch user name from user table
                                     $user_name_q = Database::search("SELECT `fname` FROM `user` WHERE `email`='" . $email . "'");
                                     if ($user_name_q->num_rows > 0) {
@@ -366,7 +368,7 @@ WHERE products.id = '" . $pId . "'");
                                     } else {
                                         $display_name = "Anonymous";
                                     }
-                                    
+
                                     // Fetch user profile image
                                     $image_q = Database::search("SELECT * FROM `profile_img` WHERE `user_email`='" . $email . "'");
                                     $image_num_rows = $image_q->num_rows;
@@ -381,13 +383,13 @@ WHERE products.id = '" . $pId . "'");
                                     <div class="row mb-3">
                                         <div class="col-sm-1">
                                             <?php if ($profile_image): ?>
-                                                <img src="<?php echo htmlspecialchars($profile_image); ?>" 
-                                                     class="rounded-circle" 
-                                                     style="width: 60px; height: 60px; object-fit: cover;" 
-                                                     alt="Profile">
+                                                <img src="<?php echo htmlspecialchars($profile_image); ?>"
+                                                    class="rounded-circle"
+                                                    style="width: 60px; height: 60px; object-fit: cover;"
+                                                    alt="Profile">
                                             <?php else: ?>
-                                                <div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center" 
-                                                     style="width: 60px; height: 60px;">
+                                                <div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center"
+                                                    style="width: 60px; height: 60px;">
                                                     <h3 class="m-0">
                                                         <?php echo strtoupper(substr($display_name, 0, 1)); ?>
                                                     </h3>
@@ -480,9 +482,10 @@ WHERE products.id = '" . $pId . "'");
             </div>
 
             <!-- Scripts -->
+            <script src="script.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-            <script src="script.js"></script>
+
 
             <script>
                 var rating_data = 0;
@@ -493,7 +496,7 @@ WHERE products.id = '" . $pId . "'");
 
                 // Page load event
                 document.addEventListener('DOMContentLoaded', function() {
-                    
+
                     // Add review button click
                     var addReviewBtn = document.getElementById('add_review');
                     if (addReviewBtn) {

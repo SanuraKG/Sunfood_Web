@@ -25,7 +25,10 @@ include "connection.php";
 </head>
 
 <body>
-    <?php include 'header.php'; ?>
+    <?php include 'header.php'; 
+    
+    
+    ?>
 
     <div id="discountBanner" class="alert alert-dark fade show pt-2 py-2 text-center" role="alert">
         <div class="container d-flex justify-content-center align-items-center flex-wrap">

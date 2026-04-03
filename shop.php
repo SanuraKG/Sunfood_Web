@@ -21,7 +21,9 @@ include "connection.php";
 
 <body>
   <?php
-  include "header.php"
+  include "header.php";
+
+  $pageno;
   ?>
 
 
@@ -287,6 +289,9 @@ include "connection.php";
 
       <!-- Main content (takes full width on mobile, 9/12 on md+) -->
       <main class="col-12 col-md-9 p-4 main-with-sidebar">
+
+
+
         <div class="card shadow-sm">
           <div class="card-body">
 
@@ -296,11 +301,25 @@ include "connection.php";
 
 
               <?php
+              if (isset($_GET["page"])) {
+                $pageno = $_GET["page"];
+              } else {
+                $pageno = 1;
+              }
+
 
               $product_result = Database::search("SELECT * FROM `products` WHERE `status_status_id`='1'
-            ORDER BY `datetime_add` DESC LIMIT 8");
+            ORDER BY `datetime_add` ");
 
               $product_li = $product_result->num_rows;
+
+
+              $result_per_page = 8;
+              $number_of_page = ceil($product_li / $result_per_page);
+              $page_result = ($pageno - 1) * $result_per_page;
+              $selected_rs = Database::search("SELECT * FROM `products` WHERE `status_status_id`='1' ORDER BY `datetime_add` LIMIT '" . $result_per_page . "' OFFSET '" . $page_result . " ");
+
+              $selected_rs_num = $selected_rs->num_rows;
 
 
               for ($pp = 0; $pp < $product_li; $pp++) {
@@ -417,7 +436,18 @@ include "connection.php";
                 </div>
               <?php } ?>
 
-
+              
+              <nav aria-label="Page navigation example">
+                <ul class="pagination">
+                  <li class="page-item"><a class="page-link" href="#">First </a></li>
+                  <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                  <li class="page-item"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Last</a></li>
+                </ul>
+              </nav>
 
 
 
@@ -425,6 +455,9 @@ include "connection.php";
             </div>
           </div>
         </div>
+
+
+
       </main>
     </div>
   </div>
