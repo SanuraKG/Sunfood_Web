@@ -19,9 +19,18 @@ include "connection.php";
 
 </head>
 
+<?php
+if (isset($_GET['page-nr'])) {
+  $id = $_GET['page-nr'];
+} else {
+  $id = 1;
+}
+?>
+
 <body>
   <?php
   include "header.php";
+
 
   $pageno;
   ?>
@@ -290,7 +299,7 @@ include "connection.php";
       <!-- Main content (takes full width on mobile, 9/12 on md+) -->
       <main class="col-12 col-md-9 p-4 main-with-sidebar">
 
-
+        <?php require_once 'shopPaginationProcess.php'; ?>
 
         <div class="card shadow-sm">
           <div class="card-body">
@@ -299,28 +308,7 @@ include "connection.php";
             <!-- Product Card  -->
             <div class="row g-3 mt-3">
 
-
               <?php
-              if (isset($_GET["page"])) {
-                $pageno = $_GET["page"];
-              } else {
-                $pageno = 1;
-              }
-
-
-              $product_result = Database::search("SELECT * FROM `products` WHERE `status_status_id`='1'
-            ORDER BY `datetime_add` ");
-
-              $product_li = $product_result->num_rows;
-
-
-              $result_per_page = 8;
-              $number_of_page = ceil($product_li / $result_per_page);
-              $page_result = ($pageno - 1) * $result_per_page;
-              $selected_rs = Database::search("SELECT * FROM `products` WHERE `status_status_id`='1' ORDER BY `datetime_add` LIMIT '" . $result_per_page . "' OFFSET '" . $page_result . " ");
-
-              $selected_rs_num = $selected_rs->num_rows;
-
 
               for ($pp = 0; $pp < $product_li; $pp++) {
                 $product_info = $product_result->fetch_assoc();
@@ -434,18 +422,63 @@ include "connection.php";
                     </div>
                   </div>
                 </div>
-              <?php } ?>
 
-              
-              <nav aria-label="Page navigation example">
-                <ul class="pagination">
-                  <li class="page-item"><a class="page-link" href="#">First </a></li>
-                  <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-                  <li class="page-item"><a class="page-link" href="#">1</a></li>
-                  <li class="page-item"><a class="page-link" href="#">2</a></li>
-                  <li class="page-item"><a class="page-link" href="#">3</a></li>
-                  <li class="page-item"><a class="page-link" href="#">Next</a></li>
-                  <li class="page-item"><a class="page-link" href="#">Last</a></li>
+              <?php } ?>
+              <nav aria-label="Page navigation">
+                <ul class="pagination pagination-sm justify-content-center">
+                  <li class="page-item"><a class="page-link" href="
+                  ?page-nr=1">First</a></li>
+                  <?php
+                  if (isset($_GET['page-nr']) && $_GET['page-nr'] > 1) {
+                  ?>
+
+                    <li class="page-item"><a class="page-link" href="?page-nr=<?php echo $_GET['page-nr'] - 1 ?>">Previous</a></li>
+                  <?php
+                  } else {
+                  ?>
+                    <li class="page-item"><a class="page-link" href="">Previous</a></li>
+                  <?php
+                  }
+                  ?>
+                  <?php
+                  $current_page = isset($_GET['page-nr']) ? (int)$_GET['page-nr'] : 1;
+
+                  for ($counter = 1; $counter <= $pages; $counter++) {
+                   $active = ($counter == $current_page) ? 'active' : '';
+                  ?>
+                    <li class="page-item <?= $active ?>">
+                      <a class="page-link" href="?page-nr=<?php echo $counter; ?>"><?= $counter; ?></a></li>
+                  <?php
+                  }
+                  ?>
+
+
+
+
+
+
+
+                  <?php
+                if (!isset($_GET['page-nr'])) {
+                  ?>
+                    <li class="page-item"><a class="page-link" href="?page-nr=2">Next</a></li>
+                    <?php
+                  } else {
+                    if ($_GET['page-nr'] >= $pages) {
+                    ?>
+                      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    <?php
+                    } else {
+                    ?>
+                      <li class="page-item"><a class="page-link" href="?page-nr=<?php echo $_GET['page-nr'] + 1 ?>">Next</a></li>
+                  <?php
+                    }
+                  }
+
+                  ?>
+
+                  <li class="page-item"><a class="page-link" href="
+                  ?page-nr=<?php echo $pages; ?>">Last</a></li>
                 </ul>
               </nav>
 
@@ -554,6 +587,12 @@ include "connection.php";
   <?php
   include "footer.php"
   ?>
+
+  <script>
+
+
+
+  </script>
   <script src="bootstrap.js"></script>
   <script src="bootstrap.bundle.js"></script>
 
