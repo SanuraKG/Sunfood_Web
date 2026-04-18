@@ -22,7 +22,7 @@
         }
 
         #sidebar li {
-            margin-bottom: 10px !important;
+            margin-bottom: 30px !important;
         }
 
         .sidebar-header {
@@ -170,7 +170,7 @@
                                         $totalR_q = Database::search("SELECT * FROM `user`");
                                         $totalR_num = $totalR_q->num_rows;
                                         ?>
-                                        <h2 class="mb-0"></h2>
+                                        <h2 class="mb-0"><?php echo $totalR_num; ?></h2>
                                     </div>
                                     <i class="bi bi-people fs-1"></i>
                                 </div>

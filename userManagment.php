@@ -44,12 +44,12 @@ include "connection.php";
             </div>
             <ul class="list-unstyled px-2 py-3 flex-grow-1">
                 <li>
-                    <a href="#" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
+                    <a href="adminHome.php" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
                         <i class="bi bi-speedometer2 me-2"></i> Dashboard
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
+                    <a href="userManagment.php" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
                         <i class="bi bi-people me-2"></i> Users
                     </a>
                 </li>
@@ -64,7 +64,7 @@ include "connection.php";
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
+                    <a href="" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
                         <i class="bi bi-cart3 me-2"></i> Orders
                     </a>
                 </li>
