@@ -191,7 +191,7 @@ include "connection.php";
                                         </td>
                                     </tr>
 
-                                </tbod  y>
+                                </tbody>
                             <?php
                             }
                             ?>

@@ -102,13 +102,24 @@ include "connection.php";
                 <h1 class="h2">Customer Management</h1>
             </div>
 
+
+            <!-- OverView Cards Database connection  -->
+
+
+
             <!-- Overview Cards -->
             <div class="row mb-4">
                 <div class="col-md-3">
+
+
                     <div class="card text-white bg-primary">
                         <div class="card-body">
                             <h5 class="card-title">Total Customers</h5>
-                            <h2>1,245</h2>
+                            <?php
+                            $totalR_customers = Database::search("SELECT * FROM `user`");
+                            $totalR_customers_num = $totalR_customers->num_rows;
+                            ?>
+                            <h2><?php echo $totalR_customers_num; ?></h2>
                         </div>
                     </div>
                 </div>
@@ -116,7 +127,12 @@ include "connection.php";
                     <div class="card text-white bg-info">
                         <div class="card-body">
                             <h5 class="card-title">Retail Buyers</h5>
-                            <h2>1,089</h2>
+                            <?php
+                            $totalRetail = Database::search("SELECT * FROM `user` INNER JOIN `user_type` ON `user`.`user_type_id` = `user_type`.`id` 
+                            WHERE `user_type`.`buyer_type` = 'Retail Buyer'");
+                            $totalRetail_num = $totalRetail->num_rows;
+                            ?>
+                            <h2><?php echo $totalRetail_num; ?></h2>
                         </div>
                     </div>
                 </div>
@@ -124,7 +140,12 @@ include "connection.php";
                     <div class="card text-white bg-success">
                         <div class="card-body">
                             <h5 class="card-title">Wholesale Buyers</h5>
-                            <h2>156</h2>
+                            <?php
+                            $totalWholesale = Database::search("SELECT * FROM `user` INNER JOIN `user_type` ON `user`.`user_type_id` = `user_type`.`id` 
+                            WHERE `user_type`.`buyer_type` = 'Wholesale Buyer'");
+                            $totalWholesale_num = $totalWholesale->num_rows;
+                            ?>
+                            <h2><?php echo $totalWholesale_num; ?></h2>
                         </div>
                     </div>
                 </div>
@@ -132,7 +153,12 @@ include "connection.php";
                     <div class="card text-white bg-warning">
                         <div class="card-body">
                             <h5 class="card-title">Active Today</h5>
-                            <h2>328</h2>
+                            <?php
+                            $totalActive = Database::search("SELECT * FROM `user` WHERE `status_status_id`= '1'");
+                            $totalActive_num = $totalActive->num_rows;
+
+                            ?>
+                            <h2><?php echo $totalActive_num ; ?></h2>
                         </div>
                     </div>
                 </div>
@@ -147,20 +173,24 @@ include "connection.php";
                     <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#bulkUploadModal">
                         <i class="bi bi-printer-fill"></i> &nbsp; Print
                     </button>
-                    <button class="btn btn-secondary" >
-                        <i class="bi bi-file-earmark-fill"></i> &nbsp; PDF
+                    <button class="btn btn-secondary">
+                        <i class="bi bi-file-earmark-fill"></i> PDF
                     </button>
+                    <button class="btn btn-secondary">
+                        <i class="bi bi-file-earmark-fill"></i> Call Backs
+                    </button>
+
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-1">
                     <select class="form-select" id="customerFilter">
-                        <option value="all">All Customers</option>
+                        <option value="all">Filters</option>
                         <option value="retail">Retail Buyers</option>
                         <option value="wholesale">Wholesale Buyers</option>
                         <option value="active">Active Customers</option>
                         <option value="inactive">Inactive Customers</option>
                     </select>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-3">
                     <div class="input-group">
                         <input type="text" class="form-control" id="searchCustomer" placeholder="Search customers by name, email, or phone...">
                         <button class="btn btn-primary" type="button" id="searchBtn">
@@ -177,7 +207,7 @@ include "connection.php";
                         <table class="table table-hover" id="customersTable">
                             <thead class="table-light">
                                 <tr>
-                                    <th>ID</th>
+
                                     <th>Name</th>
                                     <th>Email</th>
                                     <th>Phone</th>
@@ -187,138 +217,57 @@ include "connection.php";
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="customerTableBody">
-                                <tr data-type="retail" data-status="active">
-                                    <td>C001</td>
-                                    <td>John Smith</td>
-                                    <td>john.smith@email.com</td>
-                                    <td>+1 234 567 8901</td>
-                                    <td><span class="badge bg-info">Retail Buyer</span></td>
-                                    <td>
-                                        <button class="btn btn-sm btn-success toggle-status">
-                                            <i class="fas fa-toggle-on"></i> Active
-                                        </button>
-                                    </td>
-                                    <td>24</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
-                                            <i class="bi bi-eye-fill"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editCustomerModal">
-                                            <i class="bi bi-pencil-square"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-btn">
-                                            <i class="bi bi-trash-fill"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr data-type="wholesale" data-status="active">
-                                    <td>C002</td>
-                                    <td>Sarah Johnson</td>
-                                    <td>sarah.j@wholesale.com</td>
-                                    <td>+1 234 567 8902</td>
-                                    <td>
-                                        <span class="badge bg-success">Wholesale Buyer</span>
-                                        <button class="btn btn-sm btn-link p-0 ms-1" onclick="goToWholesalePage('C002')">
-                                            <i class="fas fa-external-link-alt"></i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-sm btn-success toggle-status">
-                                            <i class="fas fa-toggle-on"></i> Active
-                                        </button>
-                                    </td>
-                                    <td>87</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editCustomerModal">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-btn">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr data-type="retail" data-status="active">
-                                    <td>C003</td>
-                                    <td>Michael Brown</td>
-                                    <td>m.brown@email.com</td>
-                                    <td>+1 234 567 8903</td>
-                                    <td><span class="badge bg-info">Retail Buyer</span></td>
-                                    <td>
-                                        <button class="btn btn-sm btn-success toggle-status">
-                                            <i class="fas fa-toggle-on"></i> Active
-                                        </button>
-                                    </td>
-                                    <td>15</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editCustomerModal">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-btn">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr data-type="wholesale" data-status="active">
-                                    <td>C004</td>
-                                    <td>Tech Solutions Inc.</td>
-                                    <td>orders@techsolutions.com</td>
-                                    <td>+1 234 567 8904</td>
-                                    <td>
-                                        <span class="badge bg-success">Wholesale Buyer</span>
-                                        <button class="btn btn-sm btn-link p-0 ms-1" onclick="goToWholesalePage('C004')">
-                                            <i class="fas fa-external-link-alt"></i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-sm btn-success toggle-status">
-                                            <i class="fas fa-toggle-on"></i> Active
-                                        </button>
-                                    </td>
-                                    <td>152</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editCustomerModal">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-btn">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr data-type="retail" data-status="inactive">
-                                    <td>C005</td>
-                                    <td>Emily Davis</td>
-                                    <td>emily.d@email.com</td>
-                                    <td>+1 234 567 8905</td>
-                                    <td><span class="badge bg-info">Retail Buyer</span></td>
-                                    <td>
-                                        <button class="btn btn-sm btn-secondary toggle-status">
-                                            <i class="fas fa-toggle-off"></i> Inactive
-                                        </button>
-                                    </td>
-                                    <td>8</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editCustomerModal">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-btn">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <?php
+                            // Need to add order details later 
+                            $mainQ = "SELECT 
+    `user`.`email`,
+    `user`.`fname`,
+    `user`.`lname`,
+    `user`.`mobile`,
+    `user_type`.`buyer_type`,
+    `status`.`status`,
+    `user`.`status_status_id`
+FROM `user` 
+INNER JOIN `user_type` ON `user`.`user_type_id` = `user_type`.`id` 
+INNER JOIN `status` ON `user`.`status_status_id` = `status`.`status_id`";
+                            $userDetailsRs = Database::search($mainQ);
+                            $userDetails_num = $userDetailsRs->num_rows;
+
+
+
+                            for ($x = 0; $x < $userDetails_num; $x++) {
+                                $userDetails_data = $userDetailsRs->fetch_assoc();
+
+                            ?>
+                                <tbody id="customerTableBody">
+                                    <tr data-type="retail" data-status="active">
+
+                                        <td><?php echo $userDetails_data["fname"]; ?> <?php echo $userDetails_data["lname"]; ?></td>
+                                        <td><?php echo $userDetails_data["email"]; ?></td>
+                                        <td><?php echo $userDetails_data["mobile"]; ?></td>
+                                        <td><span class="badge bg-info"><?php echo $userDetails_data["buyer_type"]; ?></span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success toggle-status">
+                                                <i class="fas fa-toggle-on"></i> <?php echo $userDetails_data["status"]; ?>
+                                            </button>
+                                        </td>
+                                        <td>24</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary view-btn" data-bs-toggle="modal" data-bs-target="#viewCustomerModal">
+                                                <i class="bi bi-eye-fill"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger delete-btn">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            <?php
+
+                            }
+                            ?>
                         </table>
                     </div>
                 </div>
