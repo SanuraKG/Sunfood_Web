@@ -127,6 +127,34 @@ include "connection.php";
                 </div>
             </div>
 
+            <?php
+
+
+            // 1. Rows per page
+            $rows_per_page = 2;
+
+            // 2. Count total users for page calculation
+            $count_result = Database::search("
+            SELECT COUNT(*) AS total FROM `products` INNER JOIN category ON products.category_cat_id = category.cat_id
+        ");
+            $nr_of_rows = $count_result->num_rows;
+
+            // 3. Calculate total pages
+            $pages = ceil($nr_of_rows / $rows_per_page);
+            if ($pages < 1) $pages = 1;
+
+            // 4. Determine current page and OFFSET
+            $current_page = isset($_GET["page-nr"]) ? (int)$_GET["page-nr"] : 1;
+            if ($current_page < 1) $current_page = 1;
+            if ($current_page > $pages) $current_page = $pages;
+            $start = ($current_page - 1) * $rows_per_page;
+
+            // 5. Fetch ONLY this page's rows
+            $productData_rs = Database::search("SELECT p.*, c.category_name FROM `products` p INNER JOIN category c ON p.category_cat_id = c.cat_id 
+            LIMIT $rows_per_page OFFSET $start");
+            $productData_num = $productData_rs->num_rows;
+            ?>
+
             <!-- Products Table -->
             <div class="card">
                 <div class="card-body">
@@ -145,14 +173,8 @@ include "connection.php";
                                 </tr>
                             </thead>
                             <?php
-                            $mainQ = "SELECT * FROM `products` INNER JOIN category ON products.category_cat_id = category.cat_id ";
-                            $productData_rs = Database::search($mainQ);
-                            $productData_num = $productData_rs->num_rows;
-
-
-                            for ($x = 0; $x < $productData_num; $x++) {
+                            for ($x = 0; $x < $productData_num; $x++) :
                                 $productData_data = $productData_rs->fetch_assoc();
-
                             ?>
                                 <tbody>
 
@@ -176,10 +198,7 @@ include "connection.php";
                                                     onclick="changeProductStatus(<?php echo $productData_data['id']; ?>);">
                                                     <i class="fas fa-toggle-off"></i> Deactive
                                                 </button>
-                                            <?php
-                                            }
-
-                                            ?>
+                                            <?php } ?>
                                         </td>
                                         <td>
                                             <button class="btn btn-sm btn-warning edit-btn" data-bs-toggle="modal" data-bs-target="#editProductModal">
@@ -190,13 +209,45 @@ include "connection.php";
                                             </button>
                                         </td>
                                     </tr>
-
+                                <?php endfor; ?>
                                 </tbody>
-                            <?php
-                            }
-                            ?>
+
                         </table>
                     </div>
+
+                    <!-- ===== PAGINATION NAV ===== -->
+                    <nav aria-label="Customer pagination" class="mt-3">
+                        <ul class="pagination pagination-sm justify-content-center">
+
+                            <!-- First -->
+                            <li class="page-item <?= ($current_page <= 1) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=1">First</a>
+                            </li>
+
+                            <!-- Previous -->
+                            <li class="page-item <?= ($current_page <= 1) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= max(1, $current_page - 1) ?>">Previous</a>
+                            </li>
+
+                            <!-- Numbered pages -->
+                            <?php for ($i = 1; $i <= $pages; $i++) : ?>
+                                <li class="page-item <?= ($i == $current_page) ? 'active' : '' ?>">
+                                    <a class="page-link" href="?page-nr=<?= $i ?>"><?= $i ?></a>
+                                </li>
+                            <?php endfor; ?>
+
+                            <!-- Next -->
+                            <li class="page-item <?= ($current_page >= $pages) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= min($pages, $current_page + 1) ?>">Next</a>
+                            </li>
+
+                            <!-- Last -->
+                            <li class="page-item <?= ($current_page >= $pages) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= $pages ?>">Last</a>
+                            </li>
+
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </main>

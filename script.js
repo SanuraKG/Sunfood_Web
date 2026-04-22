@@ -326,7 +326,7 @@ function changeProductStatus(id) {
 
     request.onreadystatechange = function () {
         if (request.status == 200 && request.readyState == 4) {
-            var response = request.responseText;
+            var response = request.responseText.trim();
 
             if (response == "Activated") {
                 Swal.fire({
@@ -335,6 +335,8 @@ function changeProductStatus(id) {
                     text: "Product status changed successfully",
                     timer: 2000,
                     showConfirmButton: false
+                }).then(() => {
+                    location.reload();
                 });
 
             } else if (response == "Deactivated") {
@@ -344,6 +346,8 @@ function changeProductStatus(id) {
                     text: "Product status changed successfully",
                     timer: 2000,
                     showConfirmButton: false
+                }).then(() => {
+                    location.reload(); 
                 });
 
             } else {
@@ -779,177 +783,177 @@ function removeFromCart(id) {
 
 
 
-    /**
-         * directUpdate(id, maxQty)
-         *
-         * Called when the user manually types a new quantity in the
-         * quantity input box (onchange event on the <input>).
-         *
-         * What it does:
-         *   1. Reads the new qty value from the input field
-         *   2. Validates: must be between 1 and maxQty (available stock)
-         *   3. If valid   → sends AJAX GET to cartqtychange.php
-         *   4. If invalid → shows SweetAlert error and does NOT update DB
-         *
-         * After a successful update the page reloads so PHP recalculates
-         * the subtotal and grand total with the new quantity.
-         *
-    **/
-        function directUpdate(id, maxQty) {
+/**
+     * directUpdate(id, maxQty)
+     *
+     * Called when the user manually types a new quantity in the
+     * quantity input box (onchange event on the <input>).
+     *
+     * What it does:
+     *   1. Reads the new qty value from the input field
+     *   2. Validates: must be between 1 and maxQty (available stock)
+     *   3. If valid   → sends AJAX GET to cartqtychange.php
+     *   4. If invalid → shows SweetAlert error and does NOT update DB
+     *
+     * After a successful update the page reloads so PHP recalculates
+     * the subtotal and grand total with the new quantity.
+     *
+**/
+function directUpdate(id, maxQty) {
 
-            // Read current value from the specific input for this cart row
-            var cartQty = parseInt(document.getElementById("qty_no_" + id).value);
+    // Read current value from the specific input for this cart row
+    var cartQty = parseInt(document.getElementById("qty_no_" + id).value);
 
-            // Validate: qty must be at least 1 and not exceed available stock
-            if (isNaN(cartQty) || cartQty < 1 || cartQty > maxQty) {
+    // Validate: qty must be at least 1 and not exceed available stock
+    if (isNaN(cartQty) || cartQty < 1 || cartQty > maxQty) {
+        Swal.fire({
+            icon: "error",
+            title: "Invalid Quantity",
+            text: "Please enter a quantity between 1 and " + maxQty,
+            timer: 2500
+        });
+        // Reset the input back to 1 to prevent bad state
+        document.getElementById("qty_no_" + id).value = 1;
+        return; // Stop here — do NOT send AJAX request
+    }
+
+    // Build and send AJAX request to update quantity in DB
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.readyState == 4 && request.status == 200) {
+            var response = request.responseText.trim();
+
+            if (response == "Updated") {
+                // Reload page so PHP recalculates item totals and subtotal
+                window.location.reload();
+
+            } else if (response == "Invalid Quantity") {
                 Swal.fire({
                     icon: "error",
                     title: "Invalid Quantity",
-                    text: "Please enter a quantity between 1 and " + maxQty,
-                    timer: 2500
+                    text: "The quantity you entered is not available.",
+                    timer: 2000
                 });
-                // Reset the input back to 1 to prevent bad state
-                document.getElementById("qty_no_" + id).value = 1;
-                return; // Stop here — do NOT send AJAX request
+            } else {
+                Swal.fire({
+                    icon: "error",
+                    title: "Update Failed",
+                    text: response,
+                    timer: 2000
+                });
             }
+        }
+    };
 
-            // Build and send AJAX request to update quantity in DB
+    // cartqtychange.php receives ?qty=X&id=Y and updates the cart table
+    request.open("GET", "cartqtychange.php?qty=" + cartQty + "&id=" + id, true);
+    request.send();
+}
+
+
+
+/**
+ * removeFromCart(id)
+ *
+ * Called when the user clicks the trash icon on a cart item.
+ *
+ * What it does:
+ *   1. Shows a SweetAlert confirmation dialog ("Are you sure?")
+ *   2. If confirmed → sends AJAX GET to removeFromCart.php with
+ *      the cart row ID
+ *   3. On success → reloads the page (item disappears from table,
+ *      subtotal recalculates automatically)
+ *
+ 
+ */
+function removeFromCart(id) {
+    Swal.fire({
+        title: "Remove item?",
+        text: "This item will be removed from your cart.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, remove it",
+        cancelButtonText: "Cancel",
+        confirmButtonColor: "#dc3545"
+    }).then(function (result) {
+        if (result.isConfirmed) {
             var request = new XMLHttpRequest();
 
             request.onreadystatechange = function () {
                 if (request.readyState == 4 && request.status == 200) {
                     var response = request.responseText.trim();
 
-                    if (response == "Updated") {
-                        // Reload page so PHP recalculates item totals and subtotal
-                        window.location.reload();
+                    if (response == "Removed") {
 
-                    } else if (response == "Invalid Quantity") {
-                        Swal.fire({
-                            icon: "error",
-                            title: "Invalid Quantity",
-                            text: "The quantity you entered is not available.",
-                            timer: 2000
-                        });
+                        window.location.reload();
                     } else {
                         Swal.fire({
                             icon: "error",
-                            title: "Update Failed",
-                            text: response,
-                            timer: 2000
+                            title: "Error",
+                            text: response
                         });
                     }
                 }
             };
 
-            // cartqtychange.php receives ?qty=X&id=Y and updates the cart table
-            request.open("GET", "cartqtychange.php?qty=" + cartQty + "&id=" + id, true);
+
+            request.open("GET", "removeFromCart.php?id=" + id, true);
             request.send();
         }
+    });
+}
 
 
-        
-        /**
-         * removeFromCart(id)
-         *
-         * Called when the user clicks the trash icon on a cart item.
-         *
-         * What it does:
-         *   1. Shows a SweetAlert confirmation dialog ("Are you sure?")
-         *   2. If confirmed → sends AJAX GET to removeFromCart.php with
-         *      the cart row ID
-         *   3. On success → reloads the page (item disappears from table,
-         *      subtotal recalculates automatically)
-         *
-       
-         */
-        function removeFromCart(id) {
-            Swal.fire({
-                title: "Remove item?",
-                text: "This item will be removed from your cart.",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonText: "Yes, remove it",
-                cancelButtonText: "Cancel",
-                confirmButtonColor: "#dc3545"
-            }).then(function(result) {
-                if (result.isConfirmed) {
-                    var request = new XMLHttpRequest();
+/**
+* clearCart()
+*
+* Called when the user clicks "Clear Cart" button.
+*
+* What it does:
+*   1. Shows a SweetAlert confirmation ("Clear everything?")
+*   2. If confirmed → sends AJAX GET to deleteAllCartProcess.php
+*      (no ID needed — it deletes ALL rows for this user)
+*   3. On success → reloads page (cart becomes empty, shows empty state)
+*
+* Effect: The cart table in the DB will have 0 rows for this user,
+*         so $cart_num will be 0 and the empty cart view renders.
+*/
+function clearCart() {
+    Swal.fire({
+        title: "Clear entire cart?",
+        text: "All items will be removed. This cannot be undone.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, clear it",
+        cancelButtonText: "Cancel",
+        confirmButtonColor: "#dc3545"
+    }).then(function (result) {
+        if (result.isConfirmed) {
+            var request = new XMLHttpRequest();
 
-                    request.onreadystatechange = function() {
-                        if (request.readyState == 4 && request.status == 200) {
-                            var response = request.responseText.trim();
+            request.onreadystatechange = function () {
+                if (request.readyState == 4 && request.status == 200) {
+                    var response = request.responseText.trim();
 
-                            if (response == "Removed") {
-                          
-                                window.location.reload();
-                            } else {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: response
-                                });
-                            }
-                        }
-                    };
-
-                 
-                    request.open("GET", "removeFromCart.php?id=" + id, true);
-                    request.send();
+                    if (response == "All Done") {
+                        // Reload so PHP shows the empty cart view
+                        window.location.reload();
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response
+                        });
+                    }
                 }
-            });
+            };
+
+            request.open("GET", "deleteAllCartProcess.php", true);
+            request.send();
         }
-
-
-                /**
-         * clearCart()
-         *
-         * Called when the user clicks "Clear Cart" button.
-         *
-         * What it does:
-         *   1. Shows a SweetAlert confirmation ("Clear everything?")
-         *   2. If confirmed → sends AJAX GET to deleteAllCartProcess.php
-         *      (no ID needed — it deletes ALL rows for this user)
-         *   3. On success → reloads page (cart becomes empty, shows empty state)
-         *
-         * Effect: The cart table in the DB will have 0 rows for this user,
-         *         so $cart_num will be 0 and the empty cart view renders.
-         */
-        function clearCart() {
-            Swal.fire({
-                title: "Clear entire cart?",
-                text: "All items will be removed. This cannot be undone.",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonText: "Yes, clear it",
-                cancelButtonText: "Cancel",
-                confirmButtonColor: "#dc3545"
-            }).then(function(result) {
-                if (result.isConfirmed) {
-                    var request = new XMLHttpRequest();
-
-                    request.onreadystatechange = function() {
-                        if (request.readyState == 4 && request.status == 200) {
-                            var response = request.responseText.trim();
-
-                            if (response == "All Done") {
-                                // Reload so PHP shows the empty cart view
-                                window.location.reload();
-                            } else {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: response
-                                });
-                            }
-                        }
-                    };
-
-                    request.open("GET", "deleteAllCartProcess.php", true);
-                    request.send();
-                }
-            });
-        }
+    });
+}
 
 
 

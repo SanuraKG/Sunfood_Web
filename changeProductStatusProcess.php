@@ -19,5 +19,7 @@ if ($pro_num == 1) {
                                                        
         echo ("Activated");
     }
+} else {
+    echo ("Something went wrong");
 }
     
