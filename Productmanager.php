@@ -137,7 +137,8 @@ include "connection.php";
             $count_result = Database::search("
             SELECT COUNT(*) AS total FROM `products` INNER JOIN category ON products.category_cat_id = category.cat_id
         ");
-            $nr_of_rows = $count_result->num_rows;
+            $count_data = $count_result->fetch_assoc();
+            $nr_of_rows = $count_data["total"];
 
             // 3. Calculate total pages
             $pages = ceil($nr_of_rows / $rows_per_page);
@@ -172,11 +173,13 @@ include "connection.php";
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <?php
-                            for ($x = 0; $x < $productData_num; $x++) :
-                                $productData_data = $productData_rs->fetch_assoc();
-                            ?>
-                                <tbody>
+
+                            <tbody>
+
+                                <?php
+                                for ($x = 0; $x < $productData_num; $x++) :
+                                    $productData_data = $productData_rs->fetch_assoc();
+                                ?>
 
                                     <tr>
                                         <td><?php echo $productData_data["id"];  ?></td>
@@ -210,7 +213,7 @@ include "connection.php";
                                         </td>
                                     </tr>
                                 <?php endfor; ?>
-                                </tbody>
+                            </tbody>
 
                         </table>
                     </div>

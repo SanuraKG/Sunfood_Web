@@ -168,7 +168,7 @@ include "connection.php";
                         <div class="card-body">
 
                             <?php
-                            $OutofStock = Database::search("SELECT COUNT(`id`) AS `total` FROM `products` WHERE `qty` < 0");
+                            $OutofStock = Database::search("SELECT COUNT(`id`) AS `total` FROM `products` WHERE `qty` = 0");
                             $outofstock_data = $OutofStock->fetch_assoc();
                             ?>
                             <h5 class="card-title">Out of Stock</h5>
@@ -222,6 +222,37 @@ include "connection.php";
                 </div>
             </div>
 
+
+            <?php
+
+
+            // 1. Rows per page
+            $rows_per_page = 2;
+
+            // 2. Count total users for page calculation
+            $count_result = Database::search("
+            SELECT COUNT(*) AS total FROM `products` INNER JOIN category ON products.category_cat_id = category.cat_id
+        ");
+            $count_data = $count_result->fetch_assoc();
+            $nr_of_rows = $count_data["total"];
+
+            // 3. Calculate total pages
+            $pages = ceil($nr_of_rows / $rows_per_page);
+            if ($pages < 1) $pages = 1;
+
+            // 4. Determine current page and OFFSET
+            $current_page = isset($_GET["page-nr"]) ? (int)$_GET["page-nr"] : 1;
+            if ($current_page < 1) $current_page = 1;
+            if ($current_page > $pages) $current_page = $pages;
+            $start = ($current_page - 1) * $rows_per_page;
+
+            // 5. Fetch ONLY this page's rows
+            $StockQrs = Database::search("SELECT p.*, c.category_name FROM `products` p INNER JOIN category c ON p.category_cat_id = c.cat_id 
+            LIMIT $rows_per_page OFFSET $start");
+            $stockData = $StockQrs->num_rows;
+            ?>
+
+
             <!-- Stock Table -->
             <div class="card">
                 <div class="card-body">
@@ -239,16 +270,12 @@ include "connection.php";
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <?php
-                            $StockQrs = Database::search("SELECT * FROM `products` INNER JOIN category ON products.category_cat_id = category.cat_id ");
-                            $stockr_num = $StockQrs->num_rows;
 
-                            for ($x = 0; $x < $stockr_num; $x++) {
-                                $stock_data = $StockQrs->fetch_assoc();
-
-
-                            ?>
-                                <tbody id="stockTableBody">
+                            <tbody id="stockTableBody">
+                                <?php
+                                for ($x = 0; $x < $stockData; $x++) :
+                                    $stock_data = $StockQrs->fetch_assoc();
+                                ?>
                                     <tr data-status="in-stock">
                                         <td><?php echo $stock_data["id"]; ?></td>
                                         <td><?php echo $stock_data["title"]; ?></td>
@@ -300,13 +327,11 @@ include "connection.php";
                                             </button>
                                         </td>
                                     </tr>
-                                <?php
-
-                            }
-                                ?>
 
 
-                                <!-- <tr data-status="in-stock">
+
+
+                                    <!-- <tr data-status="in-stock">
                                     <td>SKU-002</td>
                                     <td>Mechanical Keyboard</td>
                                     <td>Electronics</td>
@@ -374,10 +399,46 @@ include "connection.php";
                                         </button>
                                     </td>
                                 </tr> -->
-                                </tbody>
+
+                                <?php endfor; ?>
+                            </tbody>
 
                         </table>
                     </div>
+
+                    <!-- ===== PAGINATION NAV ===== -->
+                    <nav aria-label="Customer pagination" class="mt-3">
+                        <ul class="pagination pagination-sm justify-content-center">
+
+                            <!-- First -->
+                            <li class="page-item <?= ($current_page <= 1) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=1">First</a>
+                            </li>
+
+                            <!-- Previous -->
+                            <li class="page-item <?= ($current_page <= 1) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= max(1, $current_page - 1) ?>">Previous</a>
+                            </li>
+
+                            <!-- Numbered pages -->
+                            <?php for ($i = 1; $i <= $pages; $i++) : ?>
+                                <li class="page-item <?= ($i == $current_page) ? 'active' : '' ?>">
+                                    <a class="page-link" href="?page-nr=<?= $i ?>"><?= $i ?></a>
+                                </li>
+                            <?php endfor; ?>
+
+                            <!-- Next -->
+                            <li class="page-item <?= ($current_page >= $pages) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= min($pages, $current_page + 1) ?>">Next</a>
+                            </li>
+
+                            <!-- Last -->
+                            <li class="page-item <?= ($current_page >= $pages) ? 'disabled' : '' ?>">
+                                <a class="page-link" href="?page-nr=<?= $pages ?>">Last</a>
+                            </li>
+
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </main>
