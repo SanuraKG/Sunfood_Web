@@ -347,7 +347,7 @@ function changeProductStatus(id) {
                     timer: 2000,
                     showConfirmButton: false
                 }).then(() => {
-                    location.reload(); 
+                    location.reload();
                 });
 
             } else {
@@ -1125,4 +1125,96 @@ function adminLogout() {
     }
     request.open("POST", "adminLogoutProcess.php", true);
     request.send(form);
+}
+
+
+// ===== PRINT & PDF — User Management =====
+
+// triggerPrint — shows hidden full table, fires browser print
+function triggerPrint() {
+    document.getElementById('printArea').style.display = 'block';
+    window.print();
+    setTimeout(() => {
+        document.getElementById('printArea').style.display = 'none';
+    }, 500);
+}
+
+// exportPDF — uses jsPDF + autoTable to download a real PDF file
+function exportPDF() {
+    // First make the table visible so jsPDF can read it
+    document.getElementById('printArea').style.display = 'block';
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('l', 'mm', 'a4'); // landscape A4
+
+    // Report title and date
+    doc.setFontSize(16);
+    doc.text('Customer Report', 14, 15);
+    doc.setFontSize(10);
+    doc.text('Generated: ' + new Date().toLocaleDateString(), 14, 22);
+
+    // Convert the HTML table to PDF
+    doc.autoTable({
+        html: '#fullCustomersTable',
+        startY: 28,
+        styles: { fontSize: 9 },
+        headStyles: { fillColor: [52, 58, 64] },
+        alternateRowStyles: { fillColor: [245, 245, 245] }
+    });
+
+    doc.save('customers_report.pdf');
+
+    // Hide the table again after export
+    setTimeout(() => {
+        document.getElementById('printArea').style.display = 'none';
+    }, 500);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+function triggerPrintStock() {
+    document.getElementById('StockPrintArea').style.display = 'block';
+    window.print();
+    setTimeout(() => {
+        document.getElementById('StockPrintArea').style.display = 'none';
+    }, 500);
+}
+
+function exportPDFStock() {
+    // First make the table visible so jsPDF can read it
+    document.getElementById('StockPrintArea').style.display = 'block';
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('l', 'mm', 'a4'); // landscape A4
+
+    // Report title and date
+    doc.setFontSize(16);
+    doc.text('Customer Report', 14, 15);
+    doc.setFontSize(10);
+    doc.text('Generated: ' + new Date().toLocaleDateString(), 14, 22);
+
+    // Convert the HTML table to PDF
+    doc.autoTable({
+        html: '#fullStockDetailsTable',
+        startY: 28,
+        styles: { fontSize: 9 },
+        headStyles: { fillColor: [52, 58, 64] },
+        alternateRowStyles: { fillColor: [245, 245, 245] }
+    });
+
+    doc.save('Stock_Report.pdf');
+
+    // Hide the table again after export
+    setTimeout(() => {
+        document.getElementById('StockPrintArea').style.display = 'none';
+    }, 500);
 }

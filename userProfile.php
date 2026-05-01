@@ -221,7 +221,7 @@
                                                                                                                 if ($district_data["district_id"] == $address_details["district_id"]) {
                                                                                                             ?>selected<?php
 
-                                                                                                                    }
+                                                                                                                    }   
                                                                                                                 }
 
 

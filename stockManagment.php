@@ -42,6 +42,51 @@ include "connection.php";
             background-color: #0d6efd;
             color: white;
         }
+
+        /* ===== ADD THIS BELOW ===== */
+        @media print {
+
+            /* Hide EVERYTHING first */
+            body * {
+                visibility: hidden;
+            }
+
+            /* Then show ONLY the print area */
+            #StockPrintArea,
+            #StockPrintArea * {
+                visibility: visible;
+            }
+
+            /* Position it to fill the page */
+            #StockPrintArea {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            /* Force table borders to show on print */
+            #StockPrintArea table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            #StockPrintArea th,
+            #StockPrintArea td {
+                border: 1px solid #000 !important;
+                padding: 6px 10px !important;
+                font-size: 12px;
+            }
+
+            #StockPrintArea thead {
+                background-color: #343a40 !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                /* force background color to print */
+                print-color-adjust: exact;
+            }
+        }
     </style>
 </head>
 
@@ -60,7 +105,7 @@ include "connection.php";
                     </a>
                 </li>
                 <li>
-                    <a href="usersHome.php" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
+                    <a href="userManagment.php" class="nav-link text-white d-flex align-items-center px-3 py-2 rounded fs-5">
                         <i class="bi bi-people me-2"></i> Users
                     </a>
                 </li>
@@ -187,6 +232,12 @@ include "connection.php";
                     <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#stockOutModal">
                         <i class="bi bi-arrow-up me-1"></i> Stock Out
                     </button>
+                    <button class="btn btn-success me-2" onclick="triggerPrintStock()">
+                        <i class=" bi bi-printer-fill"></i> &nbsp; Print
+                    </button>
+                    <button class="btn btn-secondary me-2" onclick="exportPDFStock()">
+                        <i class="bi bi-file-earmark-fill"></i> PDF
+                    </button>
                 </div>
 
                 <div class="col-md-6 d-flex justify-content-end align-items-center gap-2">
@@ -225,6 +276,8 @@ include "connection.php";
 
             <?php
 
+            $allStockQrs =
+                Database::search("SELECT p.*, c.category_name FROM `products` p INNER JOIN category c ON p.category_cat_id = c.cat_id");
 
             // 1. Rows per page
             $rows_per_page = 2;
@@ -458,9 +511,22 @@ include "connection.php";
                         <div class="mb-3">
                             <label class="form-label">Product</label>
                             <select class="form-select" required>
+
+                                <?php
+                                $product_rs = Database::search("SELECT * FROM `products`");
+                                ?>
                                 <option value="">Select Product</option>
-                                <option>Wireless Mouse</option>
-                                <option>Mechanical Keyboard</option>
+                                <?php
+                                for ($x = 0; $x < $product_rs->num_rows; $x++) {
+                                    $product_rs_data = $product_rs->fetch_assoc();
+
+                                ?>
+
+
+                                    <option value="<?php echo $product_rs_data["title"]; ?>"></option>
+
+
+                                <?php } ?>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -483,6 +549,7 @@ include "connection.php";
 
     <!-- Stock In Modal -->
     <div class="modal fade" id="stockInModal" tabindex="-1">
+
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header bg-success text-white">
@@ -490,22 +557,67 @@ include "connection.php";
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form method="GET">
                         <div class="mb-3">
                             <label class="form-label">Product</label>
                             <select class="form-select" required>
+
+                                <?php
+                                $product_rs = Database::search("SELECT * FROM `products`");
+                                ?>
                                 <option value="">Select Product</option>
-                                <option>Wireless Mouse</option>
-                                <option>Mechanical Keyboard</option>
+                                <?php
+                                for ($x = 0; $x < $product_rs->num_rows; $x++) {
+                                    $product_rs_data = $product_rs->fetch_assoc();
+
+                                ?>
+
+
+                                    <option value="<?php echo $product_rs_data["title"]; ?>"><?php echo $product_rs_data["title"]; ?></option>
+
+
+
+
+                                <?php } ?>
                             </select>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Quantity to Add</label>
-                            <input type="number" class="form-control" required>
+
+                            <?php
+                            if (empty($product_rs_data["qty"])) {
+                            ?>
+                                <input type="number" class="form-control" id="qty" required>
+                            <?php
+                            } else {
+
+                            ?>
+                                <input type="number" class="form-control" id="qty" value="<?php echo $product_rs_data["qty"]; ?>" required>
+
+                            <?php
+                            }
+                            ?>
+
+
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Minimum Stock Level</label>
-                            <input type="number" class="form-control" required>
+
+
+                            <?php
+                            if (empty($product_rs_data["min_qty"])) {
+                            ?>
+                                <input type="number" class="form-control" id="min_qty" required>
+                            <?php
+                            } else {
+
+                            ?>
+                                <input type="number" class="form-control" id="min_qty" value="<?php echo $product_rs_data["min_qty"]; ?>" required>
+
+                            <?php
+                            }
+                            ?>
+
                         </div>
                     </form>
                 </div>
@@ -530,14 +642,42 @@ include "connection.php";
                         <div class="mb-3">
                             <label class="form-label">Product</label>
                             <select class="form-select" required>
+
+                                <?php
+                                $product_rs = Database::search("SELECT * FROM `products`");
+                                ?>
                                 <option value="">Select Product</option>
-                                <option>Wireless Mouse</option>
-                                <option>Mechanical Keyboard</option>
+                                <?php
+                                for ($x = 0; $x < $product_rs->num_rows; $x++) {
+                                    $product_rs_data = $product_rs->fetch_assoc();
+
+                                ?>
+
+
+                                    <option value="<?php echo $product_rs_data["title"]; ?>"><?php echo $product_rs_data["title"]; ?></option>
+
+
+
+
+                                <?php } ?>
                             </select>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Quantity to Remove</label>
-                            <input type="number" class="form-control" required>
+
+                            <?php
+                            if (empty($product_rs_data["min_qty"])) {
+                            ?>
+                                <input type="number" class="form-control" id="min_qty" required>
+                            <?php
+                            } else {
+
+                            ?>
+                                <input type="number" class="form-control" id="min_qty" value="<?php echo $product_rs_data["min_qty"]; ?>" required>
+
+                            <?php
+                            }
+                            ?>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Reason</label>
@@ -652,9 +792,81 @@ include "connection.php";
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="StockPrintArea" style="display:none;">
+        <div style="text-align:center; margin-bottom:15px;">
+            <h2>Current Stock Report</h2>
+            <p>Generated: <?php echo date('d/m/Y'); ?></p>
+        </div>
+        <table id="fullStockDetailsTable" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background-color:#343a40; color:#fff;">
+                    <th style="padding:8px; border:1px solid #000;">ID</th>
+                    <th style="padding:8px; border:1px solid #000;">Product Name</th>
+                    <th style="padding:8px; border:1px solid #000;">Category</th>
+                    <th style="padding:8px; border:1px solid #000;">Current Stock</th>
+                    <th style="padding:8px; border:1px solid #000;">Min Stock</th>
+                    <th style="padding:8px; border:1px solid #000;">Status</th>
+                    <th style="padding:8px; border:1px solid #000;">Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+
+                while ($stock_data = $allStockQrs->fetch_assoc()) : ?>
+                    <tr>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["id"]; ?></td>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["title"]; ?></td>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["category_name"]; ?></td>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["qty"]; ?></td>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["min_qty"]; ?></td>
+                        <td style="padding:6px; border:1px solid #000;">
+                            <?php
+                            $pid = $stock_data["id"];
+                            $instock_rs = Database::search("SELECT `qty` FROM `products`WHERE 'id'='" . $pid . "' ");
+                            $instock_data = $instock_rs->fetch_assoc();
+
+                            if ($stock_data["qty"] == 0) {
+                            ?>
+                                <span class="badge bg-danger">Out of Stock</span>
+
+                            <?php
+                            } elseif ($stock_data["qty"] <= $stock_data["min_qty"]) {
+                            ?>
+                                <span class="badge bg-warning">Low Stock</span>
+                            <?php
+                            } elseif ($stock_data["qty"] > $stock_data["min_qty"]) {
+                            ?>
+                                <span class="badge bg-success">In Stock</span>
+
+                            <?php
+                            } else {
+                            ?>
+
+                                <span class="badge bg-danger">Error</span>
+
+                            <?php
+                            }
+                            ?>
+
+                        </td>
+                        <td style="padding:6px; border:1px solid #000;"><?php echo $stock_data["datetime_add"]; ?></td>
+                    </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+
+
+
+
+
     <script>
-        // Sidebar active link
+        // Sidebar activelink
         document.querySelectorAll('#sidebar .nav-link').forEach(link => {
             link.addEventListener('click', function() {
                 document.querySelectorAll('#sidebar .nav-link').forEach(l => l.classList.remove('active'));
@@ -697,34 +909,17 @@ include "connection.php";
                 });
             });
         });
-
-        // Search functionality
-        document.getElementById('searchStockBtn').addEventListener('click', function() {
-            searchStock();
-        });
-
-        document.getElementById('searchStock').addEventListener('keyup', function(e) {
-            if (e.key === 'Enter') {
-                searchStock();
-            }
-        });
-
-        function searchStock() {
-            const searchValue = document.getElementById('searchStock').value.toLowerCase();
-            const rows = document.querySelectorAll('#stockTableBody tr');
-
-            rows.forEach(row => {
-                const sku = row.cells[0].textContent.toLowerCase();
-                const productName = row.cells[1].textContent.toLowerCase();
-
-                if (sku.includes(searchValue) || productName.includes(searchValue)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- jsPDF — must come BEFORE your JS file -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Your JS file — must come LAST -->
+    <script src="script.js"></script>
+
 </body>
 
 </html>
