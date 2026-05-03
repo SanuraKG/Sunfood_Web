@@ -1218,3 +1218,23 @@ function exportPDFStock() {
         document.getElementById('StockPrintArea').style.display = 'none';
     }, 500);
 }
+
+
+// function searchStockAdmin(keyword) {
+//     var request = new XMLHttpRequest();
+//     request.open('GET', 'searchStockProcess.php?k=' + keyword, true);
+
+//     request.onload = function () {
+//         if (request.status === 200) {
+//             document.getElementById('stockTableBody').innerHTML = request.responseText;
+
+//         }
+
+//     };
+
+
+//     request.send();
+
+
+
+// }

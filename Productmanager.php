@@ -118,7 +118,7 @@ include "connection.php";
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
-                        <input type="text" class="form-control" id="searchInput" placeholder="Search products...">
+                        <input type="text" class="form-control" id="searchInput" onkeyup="productSearchAdmin(this.value)" placeholder="Search products...">
                         <button class="btn btn-primary" type="button" id="searchButton">
                             <i class="fas fa-search"></i> Search
                         </button>
@@ -174,7 +174,7 @@ include "connection.php";
                                 </tr>
                             </thead>
 
-                            <tbody>
+                            <tbody id="productTableBody">
 
                                 <?php
                                 for ($x = 0; $x < $productData_num; $x++) :
@@ -304,6 +304,21 @@ include "connection.php";
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="script.js"></script>
+
+    Search Qery Script
+    <script>
+        function productSearchAdmin(keyword) {
+            var request = new XMLHttpRequest();
+            request.open("GET", "searchProductProcess.php?k=" + keyword, true);
+
+            request.onload = function() {
+                if (request.status === 200) {
+                    document.getElementById("productTableBody").innerHTML = request.responseText;
+                }
+            };
+            request.send()
+        }
+    </script>
 </body>
 
 </html>

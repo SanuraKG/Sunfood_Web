@@ -265,7 +265,7 @@ include "connection.php";
 
                     <!-- Search Input -->
                     <div class="input-group" style="max-width: 300px;">
-                        <input type="text" class="form-control" id="searchStock" placeholder="Search products...">
+                        <input type="text" class="form-control" id="searchStock" onkeyup="searchStockAdmin(this.value)" placeholder="Search products...">
                         <button class="btn btn-primary" type="button" id="searchStockBtn">
                             <i class="bi bi-search"></i>
                         </button>
@@ -919,6 +919,22 @@ include "connection.php";
 
     <!-- Your JS file — must come LAST -->
     <script src="script.js"></script>
+
+    <!-- ADD THIS TEMPORARILY TO TEST -->
+    <script>
+        function searchStockAdmin(keyword) {
+            var request = new XMLHttpRequest();
+            request.open('GET', 'searchStockProcess.php?k=' + keyword, true);
+
+            request.onload = function() {
+                if (request.status === 200) {
+                    document.getElementById('stockTableBody').innerHTML = request.responseText;
+                }
+            };
+
+            request.send();
+        }
+    </script>
 
 </body>
 

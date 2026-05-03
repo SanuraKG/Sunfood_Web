@@ -240,7 +240,9 @@ include "connection.php";
                 </div>
                 <div class="col-md-4">
                     <div class="input-group">
-                        <input type="text" class="form-control" id="searchCustomer" placeholder="Search by name, email, or phone...">
+                        <input type="text" class="form-control" id="searchCustomer"
+                            onkeyup="searchStockAdmin(this.value)"
+                            placeholder="Search by name, email, or phone...">
                         <button class="btn btn-primary" type="button" id="searchBtn">
                             <i class="bi bi-search"></i> Search
                         </button>
@@ -655,6 +657,21 @@ include "connection.php";
 
     <!-- Your JS file — must come LAST -->
     <script src="script.js"></script>
+
+    <script>
+        function searchStockAdmin(keyword) {
+            var request = new XMLHttpRequest();
+            request.open('GET', 'searchUserDetails.php?k=' + keyword, true);
+
+            request.onload = function() {
+                if (request.status === 200) {
+                    document.getElementById('customerTableBody').innerHTML = request.responseText;
+                }
+            };
+
+            request.send();
+        }
+    </script>
 
 </body>
 
