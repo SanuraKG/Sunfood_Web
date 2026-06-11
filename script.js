@@ -557,6 +557,136 @@ function clearProf() {
 }
 
 
+// PayNow Process
+function buynow(id) {
+
+    var qty = document.getElementById("qty_input").value;
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+
+            var response = request.responseText;
+            var obj;
+
+            try {
+                obj = JSON.parse(response);
+            } catch (e) {
+                swal("Error", "Unexpected server response.", "error");
+                return;
+            }
+
+            if (obj.status === "1") {
+                swal("Ooops", "Please Login First!", "error");
+                window.location = "index.php";
+
+            } else if (obj.status === "2") {
+                swal("Ooops", "Your Address Not Complete!", "info");
+                window.location = "userProfile.php";
+
+            } else if (obj.status === "ok") {
+
+                var mail = obj["umail"];
+                var amount = obj["amount"];
+
+                // ✅ FIX: onCompleted fires BEFORE PayHere closes the popup.
+                // If return_url causes a redirect, it kills the XHR in saveInvoice.
+                // Solution: keep return_url = current page, redirect manually AFTER save.
+                payhere.onCompleted = function onCompleted(orderId) {
+                    console.log("Payment completed. OrderID:" + orderId);
+                    saveInvoice(orderId, id, mail, amount, qty);
+                };
+
+                payhere.onDismissed = function onDismissed() {
+                    console.log("Payment dismissed");
+                };
+
+                payhere.onError = function onError(error) {
+                    console.log("Error:" + error);
+                    swal("Error", "Payment error: " + error, "error");
+                };
+
+                var payment = {
+                    "sandbox": true,
+                    "merchant_id": obj["mid"],
+                    // ✅ KEY FIX: return_url pointed to singleProductViewer.php
+                    // That redirect fired immediately after payment and killed
+                    // the saveInvoice() XHR before it could complete.
+                    // Now return_url = current page = no unwanted navigation.
+                    "return_url": window.location.href,
+                    "cancel_url": "http://localhost/sunfoods/singleProducViewer.php?id=" + id,
+                    "notify_url": "http://sample.com/notify",
+                    "order_id": obj["order_id"],
+                    "items": obj["items"],
+                    "amount": amount + ".00",
+                    "currency": "LKR",
+                    "hash": obj["hash"],
+                    "first_name": obj["fname"],
+                    "last_name": obj["lname"],
+                    "email": mail,
+                    "phone": obj["mobile"],
+                    "address": obj["address"],
+                    "city": obj["city"],
+                    "country": "Sri Lanka",
+                    "delivery_address": obj["address"],
+                    "delivery_city": obj["city"],
+                    "delivery_country": "Sri Lanka",
+                    "custom_1": "",
+                    "custom_2": ""
+                };
+
+                payhere.startPayment(payment);
+
+            } else {
+                swal("Error", "Unknown server response.", "error");
+            }
+        }
+    };
+
+    request.open("GET", "buyNowProcess.php?id=" + id + "&qty=" + qty, true);
+    request.send();
+}
+
+
+function saveInvoice(orderId, id, mail, amount, qty) {
+
+    var form = new FormData();
+    form.append("o", orderId);
+    form.append("i", id);
+    form.append("m", mail);
+    form.append("a", amount);
+    form.append("q", qty);
+
+    var request = new XMLHttpRequest();
+
+    request.onreadystatechange = function () {
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText.trim();
+            console.log("saveInvoice response: " + response);
+
+            if (response === "success") {
+
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Payment Successful!",
+                    icon: "success"
+                }).then(function () {
+                    window.location = "oInvoice.php?id=" + orderId;
+                });
+            } else {
+                swal.fire("Invoice Error", "Payment received but order could not be saved. Contact support with Order ID: " + orderId, "error");
+            }
+        }
+    };
+
+    request.onerror = function () {
+        swal("Network Error", "Payment received but order could not be saved. Contact support with Order ID: " + orderId, "error");
+    };
+
+    request.open("POST", "saveInvoiceProcess.php", true);
+    request.send(form);
+}
 //CallBack Process
 function callBack() {
     var callName = document.getElementById("callName");
@@ -1079,28 +1209,41 @@ function basicSearch(x) {
 
 //Admin Panel eka
 
+
+
+
+
 function adminTrig() {
-    var nic = document.getElementById("nic");
-    var fname = document.getElementById("fname");
+
+    var aName = document.getElementById("aName");
     var code = document.getElementById("code");
 
 
     var form = new FormData();
-    form.append("nic", nic.value);
-    form.append("fname", fname.value);
+
+    form.append("aName", aName.value);
     form.append("code", code.value);
 
     var request = new XMLHttpRequest();
 
     request.onreadystatechange = function () {
-        if (request.status == 200 & request.readyState == 4) {
-            var response = request.responseText;
+        if (request.status == 200 && request.readyState == 4) {
+            var response = request.responseText.trim();
 
             if (response == "success") {
-                alert("Okay");
-                window.location = "adminHome.php";
+                Swal.fire({
+                    title: response,
+                    icon: "success",
+                    draggable: true
+                }).then(() => {
+                    window.location = "adminHome.php";
+                });
             } else {
-                alert("asadasda");
+                Swal.fire({
+                    title: response,
+                    icon: "error",
+                    draggable: true
+                });
             }
         }
     }
@@ -1115,16 +1258,16 @@ function adminLogout() {
 
     request.onreadystatechange = function () {
         if (request.status == 200 && request.readyState == 4) {
-            var response = request.responseText;
+            var response = request.responseText.trim();
 
             if (response == "success") {
-                window.location.reload();
 
+                window.location = "adminLogin.php";
             }
         }
     }
     request.open("POST", "adminLogoutProcess.php", true);
-    request.send(form);
+    request.send(null);
 }
 
 

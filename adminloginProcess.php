@@ -2,30 +2,26 @@
 session_start();
 include "connection.php";
 
-$nic = $_POST["nic"];
-$fname = $_POST["fname"];
+
+$aName = $_POST["aName"];
 $code = $_POST["code"];
 
-if (empty($nic)) {
+if (empty($aName)) {
 
-    echo ("Please enter your NIC");
-} else if (empty($fname)) {
-    echo ("Please enter your first name ");
+    echo ("Please enter the given name to login");
 } else if (empty($code)) {
     echo ("Please enter your code to login");
 } else {
 
-    $adminrs = Database::search("SELECT * FROM `admin` WHERE `nic`='" . $nic . "' AND `fname`='" . $fname . "' AND `code`='" . $code . "'");
+    $adminrs = Database::search("SELECT * FROM `admin` WHERE `adminName`='" . $aName . "' AND `code`='" . $code . "' ");
     $n = $adminrs->num_rows;
 
-    if ($n == 1) { 
+    if ($n == 1) {
 
-            echo ("success");
-            $dt = $adminrs->fetch_assoc();
-            $_SESSION["u"] = $dt;
-
-        
-    }else{
-        echo("Try Again ");
+        echo ("success");
+        $dt = $adminrs->fetch_assoc();
+        $_SESSION["u"] = $dt;
+    } else {
+        echo ("Try Again ");
     }
 }

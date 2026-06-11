@@ -313,7 +313,7 @@ WHERE products.id = '" . $pId . "'");
 
                         <!-- Buttons -->
                         <div class="d-grid gap-2 d-md-flex">
-                            <button class="btn btn-primary btn-lg px-4">
+                            <button class="btn btn-primary btn-lg px-4" type="submit" id="pay_now" onclick="buynow(<?php echo $product_data['id'] ?>);">
                                 <i class="bi bi-lightning-fill me-2"></i>Buy Now
                             </button>
                             <button class="btn btn-outline-primary btn-lg px-4" onclick="CartAdding(<?php echo $product_data['id']; ?>);">
@@ -482,11 +482,14 @@ WHERE products.id = '" . $pId . "'");
             </div>
 
             <!-- Scripts -->
-            <script src="script.js"></script>
+
+            <!-- At the bottom, before </body> -->
+            <script src="https://www.payhere.lk/lib/payhere.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+            <script src="script.js"></script>
 
-
+            <!-- your inline script below -->
             <script>
                 var rating_data = 0;
 

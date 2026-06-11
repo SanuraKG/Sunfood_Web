@@ -31,12 +31,12 @@ include "connection.php";
 
     <div class="container-fluid p-0">
 
-        <img src="Carousal/WhatsApp Image 2025-11-06 at 13.45.28_709c3a5f.jpg"
+        <img src="Carousal/Contact Us.png"
             class="img-fluid w-100 d-none d-md-block"
             alt="Desktop Banner">
 
 
-        <img src="Carousal/WhatsApp Image 2025-11-06 at 13.45.28_709c3a5f.jpg"
+        <img src="Carousal/Contact Us.png"
             class="img-fluid w-100 d-block d-md-none"
             alt="Mobile Banner">
     </div>

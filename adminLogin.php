@@ -44,29 +44,23 @@ include "connection.php";
                             <h3 class="fw-normal mb-3 pb-3" style="letter-spacing: 1px;">Admin Panel Login </h3>
 
                             <div class="row">
-                                <div class="col-md-6 mb-4">
-                                    <div data-mdb-input-init class="form-outline">
-                                        <label class="form-label" for="form3Example1">NIC</label>
-                                        <input type="text" id="nic" class="form-control" />
 
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mb-4">
-                                    <div data-mdb-input-init class="form-outline">
-                                        <label class="form-label" for="form3Example2">First name</label>
-                                        <input type="text" id="fname" class="form-control" />
-                                    </div>
+                                <div class="col-12 mb-4">
+                                    <div class="form-outline">
+                                        <label class="form-label">Admin name</label>
+                                        <input type="text" id="aName" class="form-control" />
+                                    </div>  
                                 </div>
                             </div>
 
-                            <div data-mdb-input-init class="form-outline mb-4">
-                                <label class="form-label" for="form3Example4">Code</label>
+                            <div class="form-outline mb-4">
+                                <label class="form-label" >Code</label>
                                 <input type="password" id="code" class="form-control" />
-                                <label class="text-muted mt-2"><i class="fa-solid fa-circle-info"></i> &nbsp; if you dont have code please contact the manager</label>
+                                <label class="text-muted mt-2"><i class="fa-solid fa-circle-info"></i> &nbsp; if you dont have code please contact the manager : <strong>0771234567</strong></label>
 
                             </div>
                             <div class="pt-1 mb-4">
-                                <button class="btn btn-info btn-lg btn-block" type="submit" onclick="adminTrig();">Login For Admin Panel</button>
+                                <button type="button" class="btn btn-info btn-lg btn-block"  onclick="adminTrig();">Login For Admin Panel</button>
                             </div>
 
 
@@ -76,7 +70,7 @@ include "connection.php";
 
                 </div>
                 <div class="col-sm-6 px-0 d-none d-sm-block">
-                    <img src="Resources/AdminSide.jpg"
+                    <img src="Carousal/adminLo.png"
                         alt="Login image" class="w-100 vh-100" style="object-fit: cover; object-position: left;">
                 </div>
             </div>
@@ -91,11 +85,15 @@ include "connection.php";
 
 
     <script src="bootstrap.bundle.js"></script>
-    <!-- <script src="bootstrap.js"></script> -->
-    <script src="script.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="script.js"></script>
+
+    
+
 
 </body>
 

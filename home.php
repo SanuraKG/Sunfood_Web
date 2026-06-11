@@ -25,9 +25,9 @@ include "connection.php";
 </head>
 
 <body>
-    <?php include 'header.php'; 
-    
-    
+    <?php include 'header.php';
+
+
     ?>
 
     <div id="discountBanner" class="alert alert-dark fade show pt-2 py-2 text-center" role="alert">
@@ -57,6 +57,19 @@ include "connection.php";
         <div class="carousel-inner">
             <div class="carousel-item active">
                 <img src="Carousal/Image_fx (65).jpg" class="d-block w-100" alt="...">
+                <div class="carousel-caption text-start" style="top:0; bottom:0; left:5%; right:50%; display:flex; flex-direction:column; justify-content:center;">
+                    <h1 class="fw-bold display-4" style="text-shadow: 2px 2px 6px rgba(0,0,0,0.6);">
+                        Crispy Perfection in Every Bite.
+                    </h1>
+                    <p class="lead mt-2" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.6);">
+                        Premium frozen delights that bring the taste of a professional kitchen to your home.
+                    </p>
+                    <div class="mt-3">
+                        <a href="shop.php" class="btn btn-primary btn-lg px-4">
+                            Shop Now <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
             <div class="carousel-item">
                 <img src="Carousal/Image_fx (59).jpg" class="d-block w-100" alt="...">

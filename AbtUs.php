@@ -16,6 +16,13 @@ include "connection.php";
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
+    <style>
+        .img-fluid.about-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
 
 </head>
 
@@ -27,7 +34,7 @@ include "connection.php";
     <div class="conatiner-fluid">
         <div class="row">
             <div class="col-12 ">
-                <img src="Resources/Banner.jpg" class="img-fluid" alt="Banner">
+                <img src="Carousal/About Us.png" class="img-fluid about-banner" alt="Banner">
             </div>
         </div>
     </div>
